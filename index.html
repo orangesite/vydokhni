@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ВЫДОХНИ — 14 дней от тревоги к спокойствию</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b100e;--card:#141d19;--surface:#1c2723;--accent:#7ab8a0;--glow:#5ee8b7;--dim:#3d7a63;--gold:#c9a96e;--gold-d:#8a7245;--txt:#f0f3f1;--txt2:#b8c8bf;--txt3:#839a8f;--warn:#c97a6e;--lav:#a89bc4;--r:16px;--rs:10px;--rl:24px;--sh:0 8px 32px rgba(0,0,0,.4);--gsh:0 0 40px rgba(94,232,183,.08);--tr:all .4s cubic-bezier(.25,.46,.45,.94)}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.abg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.abg::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse 600px 600px at 20% 30%,rgba(122,184,160,.07) 0%,transparent 60%),radial-gradient(ellipse 500px 500px at 80% 70%,rgba(201,169,110,.05) 0%,transparent 60%),radial-gradient(ellipse 800px 400px at 50% 50%,rgba(94,232,183,.03) 0%,transparent 70%);animation:drift 30s ease-in-out infinite}
+.abg::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");opacity:.4}
+@keyframes drift{0%,100%{transform:translate(0,0)}33%{transform:translate(2%,-1%)}66%{transform:translate(-1%,1%)}}
+.particles{position:fixed;inset:0;z-index:-1;pointer-events:none}.particle{position:absolute;border-radius:50%;opacity:0;animation:pf linear infinite}
+@keyframes pf{0%{opacity:0;transform:translateY(100vh) scale(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(-10vh) scale(1)}}
+.sprog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--glow),var(--gold));z-index:1000;box-shadow:0 0 10px var(--glow)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,15,13,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(122,184,160,.08);transform:translateY(-100%);transition:transform .4s}.nav.v{transform:translateY(0)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--accent);letter-spacing:2px}
+.nav-links{display:flex;gap:28px}.nav-links a{color:var(--txt2);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:var(--tr)}.nav-links a:hover{color:var(--accent)}
+.mc{position:fixed;bottom:30px;right:30px;z-index:200;display:flex;align-items:center;gap:12px;background:rgba(17,25,22,.75);backdrop-filter:blur(20px);border:1px solid rgba(122,184,160,.15);border-radius:50px;padding:10px 20px;cursor:pointer;transition:var(--tr)}.mc:hover{border-color:var(--accent);box-shadow:var(--gsh)}
+.mc-btn{width:36px;height:36px;border-radius:50%;background:var(--dim);border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr)}.mc-btn:hover{background:var(--accent)}
+.mc-bars{display:flex;gap:3px;align-items:flex-end;height:20px}.mc-bar{width:3px;background:var(--accent);border-radius:2px;height:4px;transition:height .3s}.mc-bar.on{animation:mp .8s ease-in-out infinite alternate}
+@keyframes mp{0%{height:4px;opacity:.4}100%{height:18px;opacity:1}}
+.mc-lbl{font-size:11px;color:var(--txt2);letter-spacing:1px;text-transform:uppercase;font-weight:600}
+.ss{position:fixed;bottom:90px;right:30px;z-index:199;background:var(--card);border:1px solid rgba(122,184,160,.15);border-radius:var(--r);padding:16px;display:none;flex-direction:column;gap:8px;backdrop-filter:blur(20px);box-shadow:var(--sh);min-width:200px}.ss.open{display:flex}
+.ss-opt{padding:12px 16px;border-radius:var(--rs);background:transparent;border:2px solid transparent;color:var(--txt2);cursor:pointer;font-size:14px;text-align:left;transition:var(--tr);font-family:'Nunito Sans',sans-serif;font-weight:500}.ss-opt:hover{background:var(--surface);color:var(--txt);border-color:rgba(122,184,160,.15)}.ss-opt.on{border-color:var(--accent);color:var(--accent);background:rgba(122,184,160,.1)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 24px;position:relative}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 40%,rgba(94,232,183,.06) 0%,transparent 70%),linear-gradient(180deg,transparent 60%,var(--bg) 100%);pointer-events:none}
+.hero-badge{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:32px;opacity:0;animation:fu 1s .3s forwards;position:relative}.hero-badge::before,.hero-badge::after{content:'';display:inline-block;width:40px;height:1px;background:var(--gold-d);vertical-align:middle;margin:0 16px}
+.hero-t{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,10vw,120px);font-weight:300;letter-spacing:8px;line-height:1;margin-bottom:24px;opacity:0;animation:fu 1s .5s forwards;position:relative}.hero-t span{display:block;background:linear-gradient(135deg,var(--accent),var(--glow),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3vw,28px);font-weight:300;font-style:italic;color:var(--txt2);margin-bottom:48px;opacity:0;animation:fu 1s .7s forwards;position:relative}
+.hero-desc{max-width:580px;font-size:16px;color:var(--txt3);line-height:1.9;margin-bottom:48px;opacity:0;animation:fu 1s .9s forwards;position:relative}
+.hero-cta{display:inline-flex;padding:18px 44px;background:linear-gradient(135deg,var(--dim),var(--accent));color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:50px;border:none;cursor:pointer;transition:var(--tr);opacity:0;animation:fu 1s 1.1s forwards;position:relative;box-shadow:0 4px 20px rgba(94,232,183,.2)}.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(94,232,183,.35)}
+.scroll-ind{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);opacity:0;animation:fu 1s 1.5s forwards}.scroll-ind span{display:block;width:24px;height:40px;border:2px solid var(--txt3);border-radius:12px;position:relative}.scroll-ind span::after{content:'';position:absolute;top:8px;left:50%;width:4px;height:4px;margin-left:-2px;background:var(--accent);border-radius:50%;animation:sd 2s infinite}
+@keyframes sd{0%{top:8px;opacity:1}100%{top:24px;opacity:0}}@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.sec{padding:100px 24px;max-width:1100px;margin:0 auto}.sec-label{font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,52px);font-weight:400;color:var(--txt);line-height:1.2;margin-bottom:24px}.sec-desc{font-size:16px;color:var(--txt2);max-width:700px;line-height:1.9;margin-bottom:60px}.divider{height:1px;background:linear-gradient(90deg,transparent,var(--dim),transparent);max-width:300px;margin:0 auto;opacity:.3}
+.letter{padding:120px 24px;display:flex;justify-content:center}.letter-card{max-width:700px;background:var(--card);border:1px solid rgba(122,184,160,.08);border-radius:var(--rl);padding:60px 50px;position:relative;overflow:hidden}.letter-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}.letter-q{font-family:'Cormorant Garamond',serif;font-size:72px;color:var(--dim);line-height:1;margin-bottom:-20px}.letter-txt{font-size:17px;color:var(--txt2);line-height:2}.letter-txt p{margin-bottom:14px}.letter-txt strong{color:var(--txt);font-weight:700}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}.ccard{background:var(--card);border:1px solid rgba(122,184,160,.06);border-radius:var(--r);padding:32px;transition:var(--tr)}.ccard:hover{border-color:rgba(122,184,160,.15);transform:translateY(-4px);box-shadow:var(--gsh)}.ccard-icon{width:44px;height:44px;border-radius:12px;background:rgba(122,184,160,.1);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px}.ccard h3{font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;color:var(--txt);margin-bottom:10px}.ccard p{font-size:14px;color:var(--txt3);line-height:1.7}
+.emer-card{background:var(--card);border:1px solid rgba(201,122,110,.15);border-radius:var(--rl);padding:48px;margin-bottom:24px;position:relative;overflow:hidden}.emer-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--warn),var(--gold))}.emer-t{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:var(--warn);margin-bottom:24px}.emer-steps{list-style:none;counter-reset:es}.emer-steps li{counter-increment:es;padding:12px 0 12px 48px;position:relative;font-size:15px;color:var(--txt2);line-height:1.7;border-bottom:1px solid rgba(255,255,255,.03)}.emer-steps li:last-child{border-bottom:none}.emer-steps li::before{content:counter(es);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(201,122,110,.12);color:var(--warn);font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+.wb{background:var(--card);border:1px solid rgba(122,184,160,.1);border-radius:var(--rl);padding:48px 32px;text-align:center;margin:40px 0}.wb-t{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--txt);margin-bottom:8px}.wb-s{font-size:14px;color:var(--txt3);margin-bottom:32px}
+.breath-ring{width:200px;height:200px;margin:0 auto 24px;border-radius:50%;border:2px solid var(--dim);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(94,232,183,.1) 0%,transparent 70%);transition:transform 4s ease-in-out,border-color .5s,background .5s}.breath-ring.inhale{transform:scale(1.35);border-color:var(--glow);background:radial-gradient(circle,rgba(94,232,183,.2) 0%,transparent 70%)}.breath-ring.hold{transform:scale(1.35);border-color:var(--gold)}.breath-ring.exhale{transform:scale(1);border-color:var(--dim)}
+.bl{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--accent);font-style:italic}.bn{font-family:'Outfit',sans-serif;font-size:14px;color:var(--txt3);margin-top:4px}
+.wbtn{padding:14px 36px;background:transparent;border:1px solid var(--dim);color:var(--accent);font-family:'Outfit',sans-serif;font-weight:500;font-size:13px;letter-spacing:2px;text-transform:uppercase;border-radius:50px;cursor:pointer;transition:var(--tr)}.wbtn:hover{background:var(--dim);color:var(--bg)}
+.body-parts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0}.bp-btn{padding:10px 20px;border-radius:50px;background:var(--surface);border:1px solid rgba(122,184,160,.1);color:var(--txt2);font-family:'Nunito Sans',sans-serif;font-size:13px;cursor:pointer;transition:var(--tr)}.bp-btn:hover{border-color:var(--dim);color:var(--txt)}.bp-btn.active{background:var(--dim);color:var(--bg);border-color:var(--dim)}.bp-btn.done{background:rgba(94,232,183,.1);border-color:var(--glow);color:var(--glow)}
+.bp-instr{min-height:80px;padding:24px;background:rgba(122,184,160,.04);border-radius:var(--r);margin:20px 0;font-size:15px;color:var(--txt2);line-height:1.8;font-style:italic}.bp-prog{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin-top:16px}.bp-prog-fill{height:100%;background:linear-gradient(90deg,var(--dim),var(--glow));border-radius:3px;transition:width .5s}
+.gs{display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--surface);border-radius:var(--r);margin:8px 0;cursor:pointer;transition:var(--tr);border:1px solid transparent}.gs:hover{border-color:var(--dim)}.gs.done{background:rgba(94,232,183,.08);border-color:var(--dim)}
+.gn{width:40px;height:40px;border-radius:50%;background:var(--dim);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--tr)}.gs.done .gn{background:var(--glow)}
+.gt{font-size:14px;color:var(--txt2);line-height:1.6}.gs.done .gt{color:var(--accent)}
+.gi{width:100%;background:transparent;border:none;border-bottom:1px solid var(--dim);color:var(--txt);font-family:'Nunito Sans',sans-serif;font-size:13px;padding:6px 0;margin-top:8px;outline:none}.gi::placeholder{color:var(--txt3)}
+.meter-track{width:100%;height:12px;background:var(--surface);border-radius:6px;position:relative;margin:24px 0 8px;cursor:pointer}.meter-fill{height:100%;border-radius:6px;transition:width .3s,background .3s}
+.meter-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--txt3);font-weight:600;letter-spacing:1px;text-transform:uppercase}.meter-val{font-family:'Outfit',sans-serif;font-size:48px;font-weight:300;color:var(--txt);text-align:center;margin:16px 0 8px}.meter-msg{text-align:center;font-size:14px;color:var(--txt2);font-style:italic;min-height:20px}
+.tj-field{width:100%;background:var(--surface);border:1px solid rgba(122,184,160,.1);border-radius:var(--rs);padding:14px 16px;color:var(--txt);font-family:'Nunito Sans',sans-serif;font-size:14px;line-height:1.7;resize:vertical;min-height:60px;outline:none;margin:8px 0;transition:border-color .3s}.tj-field:focus{border-color:var(--dim)}.tj-field::placeholder{color:var(--txt3)}
+.tj-label{font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-top:20px;margin-bottom:4px}.tj-arrow{text-align:center;font-size:20px;color:var(--dim);margin:8px 0}
+.wtabs{display:flex;gap:12px;margin-bottom:48px;flex-wrap:wrap}.wtab{padding:14px 28px;background:var(--card);border:1px solid rgba(122,184,160,.08);border-radius:50px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;color:var(--txt2);cursor:pointer;transition:var(--tr);letter-spacing:1px}.wtab:hover{border-color:var(--dim);color:var(--txt)}.wtab.on{background:var(--dim);color:var(--bg);border-color:var(--dim)}
+.dtl{position:relative;padding-left:40px}.dtl::before{content:'';position:absolute;left:15px;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--dim),var(--gold-d),var(--lav));opacity:.3}
+.di{position:relative;margin-bottom:24px;opacity:.6;transition:var(--tr)}.di:hover,.di.on{opacity:1}.dd{position:absolute;left:-33px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--dim);border:2px solid var(--bg);transition:var(--tr)}.di.on .dd,.di:hover .dd{background:var(--glow);box-shadow:0 0 12px var(--glow)}
+.dc{background:var(--card);border:1px solid rgba(122,184,160,.06);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:var(--tr)}.dc:hover{border-color:rgba(122,184,160,.15);box-shadow:var(--gsh)}
+.dh{padding:24px 32px;display:flex;align-items:center;justify-content:space-between}.dnum{font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}.dtit{font-family:'Nunito Sans',sans-serif;font-size:18px;font-weight:600;color:var(--txt);margin-top:4px}
+.dtog{width:32px;height:32px;border-radius:50%;background:rgba(122,184,160,.08);border:none;color:var(--accent);font-size:18px;cursor:pointer;transition:var(--tr);display:flex;align-items:center;justify-content:center;flex-shrink:0}.dtog:hover{background:rgba(122,184,160,.15)}
+.dbody{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.25,.46,.45,.94)}.dbody.open{max-height:3000px}.dinner{padding:0 32px 32px}
+.demp{padding:20px 24px;background:rgba(122,184,160,.06);border-left:3px solid var(--dim);border-radius:0 var(--rs) var(--rs) 0;margin-bottom:24px;font-size:16px;font-style:italic;color:var(--txt2);line-height:1.9}
+.dblk{margin-bottom:20px}.dblk-l{font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}.dblk-l.e{color:var(--accent)}.dblk-l.p{color:var(--gold)}.dblk-l.r{color:var(--lav)}.dblk-l.m{color:var(--txt3)}
+.dblk p{font-size:16px;color:var(--txt2);line-height:1.9}.dres{padding:16px 20px;background:rgba(168,155,196,.06);border-radius:var(--rs);border:1px solid rgba(168,155,196,.1)}.drem{padding:16px 20px;background:rgba(255,255,255,.02);border-radius:var(--rs);font-size:14px;color:var(--txt3);font-style:italic}
+.tracker{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:40px}.trd{aspect-ratio:1;border-radius:var(--rs);background:var(--card);border:1px solid rgba(122,184,160,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr);position:relative}.trd:hover{border-color:var(--dim);transform:scale(1.05)}.trd.done{background:rgba(94,232,183,.1);border-color:var(--dim)}.trd.done::after{content:'✓';position:absolute;top:6px;right:8px;color:var(--glow);font-size:12px;font-weight:700}.trn{font-family:'Outfit',sans-serif;font-size:20px;font-weight:600;color:var(--txt2)}.trd.done .trn{color:var(--accent)}.trl{font-size:9px;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.aff{text-align:center;padding:80px 24px}.aff-txt{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,4vw,36px);font-weight:400;color:var(--txt);line-height:1.5;margin-bottom:12px}.aff-sub{font-size:16px;font-style:italic;color:var(--txt2)}.aff-nav{display:flex;gap:12px;margin-top:32px;justify-content:center}.aff-dot{width:8px;height:8px;border-radius:50%;background:var(--txt3);border:none;cursor:pointer;transition:var(--tr);padding:0}.aff-dot.on{background:var(--accent);width:24px;border-radius:4px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:48px}.vcard{background:var(--card);border:1px solid rgba(201,169,110,.08);border-radius:var(--r);padding:36px;transition:var(--tr);position:relative;overflow:hidden}.vcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-d),var(--gold),var(--gold-d))}.vcard:hover{border-color:rgba(201,169,110,.2);transform:translateY(-4px)}.vcard-i{font-size:28px;margin-bottom:16px}.vcard h3{font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;color:var(--gold);margin-bottom:10px}.vcard p{font-size:14px;color:var(--txt3);line-height:1.7}
+.note{max-width:700px;margin:40px auto;padding:32px 36px;background:rgba(122,184,160,.04);border:1px solid rgba(122,184,160,.1);border-radius:var(--r);font-size:15px;color:var(--txt2);line-height:1.8}.note strong{color:var(--accent)}
+.foot{padding:80px 24px 40px;text-align:center;border-top:1px solid rgba(122,184,160,.06)}.foot-q{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--txt);max-width:500px;margin:0 auto 16px;line-height:1.5}.foot-s{font-size:14px;color:var(--txt3);margin-bottom:48px}.foot-n{font-size:12px;color:var(--txt3);opacity:.5}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94)}.rv.vis{opacity:1;transform:translateY(0)}.rvd1{transition-delay:.1s}.rvd2{transition-delay:.2s}.rvd3{transition-delay:.3s}.rvd4{transition-delay:.4s}
+@media(max-width:768px){.nav{padding:12px 20px}.nav-links{gap:14px}.nav-links a{font-size:10px}.sec{padding:60px 20px}.letter-card{padding:36px 28px}.emer-card{padding:28px}.dh{padding:20px 24px}.dinner{padding:0 24px 24px}.mc{bottom:16px;right:16px;padding:8px 14px}.ss{bottom:70px;right:16px}.tracker{gap:6px}.wb{padding:32px 20px}}
+/* TESTS */
+.test-q{background:var(--surface);border-radius:var(--r);padding:28px;margin:16px 0}
+.test-q p{font-size:16px;color:var(--txt);margin-bottom:18px;font-weight:500;line-height:1.6}
+.test-opts{display:flex;flex-direction:column;gap:10px}
+.test-opt{padding:16px 20px 16px 52px;background:var(--card);border:2px solid rgba(122,184,160,.1);border-radius:12px;cursor:pointer;font-size:15px;color:var(--txt2);transition:all .25s ease;text-align:left;font-family:'Nunito Sans',sans-serif;position:relative}
+.test-opt::before{content:'';position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;border:2px solid rgba(122,184,160,.2);transition:all .25s ease;background:transparent}
+.test-opt:hover{border-color:rgba(122,184,160,.3);background:rgba(122,184,160,.04);color:var(--txt)}
+.test-opt:hover::before{border-color:var(--accent)}
+.test-opt.sel{border-color:var(--accent);color:var(--txt);background:rgba(122,184,160,.1);font-weight:600}
+.test-opt.sel::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
+.test-result{padding:40px;background:var(--surface);border-radius:var(--rl);margin-top:24px;text-align:center;border:1px solid rgba(122,184,160,.1)}
+.test-score{font-family:'Outfit',sans-serif;font-size:64px;font-weight:300;color:var(--accent)}
+.test-score span{font-size:22px;color:var(--txt3)}
+.test-level{font-family:'Outfit',sans-serif;font-size:20px;font-weight:600;margin:8px 0 20px}
+.test-desc{font-size:15px;color:var(--txt2);line-height:1.8;max-width:520px;margin:0 auto}
+.test-bar{height:10px;background:var(--card);border-radius:5px;margin:20px auto;overflow:hidden;max-width:400px}
+.test-bar-fill{height:100%;border-radius:5px;transition:width .8s ease-out}
+</style>
+</head>
+<body>
+<div class="abg"></div><div class="particles" id="particles"></div><div class="sprog" id="sprog"></div>
+<nav class="nav" id="nav"><div class="nav-logo">ВЫДОХНИ</div><div class="nav-links"><a href="#about">О курсе</a><a href="#sos">SOS</a><a href="#program">Программа</a><a href="#tools">Инструменты</a><a href="#tests">Тесты</a></div></nav>
+<div class="mc" id="mc" onclick="toggleSS()"><button class="mc-btn" id="mcBtn" onclick="event.stopPropagation();toggleAudio()">▶</button><div class="mc-bars"><div class="mc-bar" style="animation-delay:0s"></div><div class="mc-bar" style="animation-delay:.2s"></div><div class="mc-bar" style="animation-delay:.4s"></div><div class="mc-bar" style="animation-delay:.1s"></div></div><span class="mc-lbl">Звуки</span></div>
+<div class="ss" id="ss"><button class="ss-opt on" data-s="rain">🌧 Дождь за окном</button><button class="ss-opt" data-s="ocean">🌊 Тихий берег моря</button><button class="ss-opt" data-s="fire">🔥 Вечер у камина</button><button class="ss-opt" data-s="birds">🌿 Утро в саду</button><button class="ss-opt" data-s="night">🌙 Летняя ночь в деревне</button></div>
+<section class="hero"><div class="hero-badge">Практический марафон</div><h1 class="hero-t"><span>ВЫДОХНИ</span></h1><p class="hero-sub">14 дней от тревоги к спокойствию</p><p class="hero-desc">Конкретные инструменты против тревоги и панических атак. Без воды. Облегчение — с первого дня. 15 минут в день.</p><a href="#program" class="hero-cta">Начать путь ↓</a><div class="scroll-ind"><span></span></div></section>
+<section class="letter rv" id="about"><div class="letter-card"><div class="letter-q">"</div><div class="letter-txt"><p><strong>Привет.</strong></p><p>Если ты здесь — значит, тревога забирает слишком много. Сон, энергию, радость. Может быть, иногда накрывает паника — и ты не знаешь, что делать.</p><p><strong>Ты не сходишь с ума. Ты не слабый(ая). Ты не один(а).</strong></p><p>Этот курс — 14 дней конкретных практик. Каждый день — один инструмент, который работает сразу. Не через месяц. Сегодня.</p><p>Пропустил(а) день? Вернись, когда сможешь. Захотелось плакать? Это нормально. <strong>Начинаем.</strong></p></div></div></section>
+<div class="divider"></div>
+<section class="sec"><div class="rv"><div class="sec-label">Знакомо?</div><h2 class="sec-title">Этот курс для тебя, если...</h2></div><div class="cgrid"><div class="ccard rv rvd1"><div class="ccard-icon">😶</div><h3>Тревога без причины</h3><p>Просыпаешься с тяжестью в груди. Сердце ускоряется на ровном месте.</p></div><div class="ccard rv rvd2"><div class="ccard-icon">⚡</div><h3>Панические атаки</h3><p>Накрывает: руки немеют, воздуха не хватает. И ты не знаешь, как остановить.</p></div><div class="ccard rv rvd3"><div class="ccard-icon">🌀</div><h3>Мысленная карусель</h3><p>«А вдруг...» «А что, если...» Одна мысль по кругу. Не выключить.</p></div><div class="ccard rv rvd4"><div class="ccard-icon">😴</div><h3>Тело на пределе</h3><p>Зажатые плечи, ком в горле, бессонница. Тело хранит тревогу.</p></div><div class="ccard rv rvd1"><div class="ccard-icon">🔄</div><h3>Избегание</h3><p>Ты избегаешь ситуаций, людей, мест. Мир сужается.</p></div><div class="ccard rv rvd2"><div class="ccard-icon">💊</div><h3>«Ничего не помогает»</h3><p>Медитации не работают. Нужна система, а не одна техника.</p></div></div></section>
+<div class="divider"></div>
+<section class="sec" id="sos"><div class="rv"><div class="sec-label">Экстренная помощь</div><h2 class="sec-title">Если плохо прямо сейчас</h2></div><div class="emer-card rv"><div class="emer-t">🚨 Техника «60 секунд»</div><ol class="emer-steps"><li>Останавливаюсь. Замираю.</li><li>Обе ладони на живот. Чувствую тепло.</li><li>Вдох через нос на 4 счёта — живот поднимается.</li><li>Задержка на 2 счёта.</li><li>Выдох через рот на 6 — медленно.</li><li>Повторяю 5 раз.</li><li>«Прямо сейчас я в безопасности. Это пройдёт.»</li></ol></div>
+<div class="wb rv"><div class="sec-label">Интерактивная практика</div><div class="wb-t">Дыхание спокойствия</div><div class="wb-s">Следуй за кругом. Вдох — растёт. Выдох — сжимается.</div><div class="breath-ring" id="bRing"><div><div class="bl" id="bLabel">Нажми «Начать»</div><div class="bn" id="bNum"></div></div></div><button class="wbtn" id="bBtn" onclick="breathToggle()">Начать дыхание</button></div>
+<div class="wb rv"><div class="sec-label">Интерактивная практика</div><div class="wb-t">Заземление 5-4-3-2-1</div><div class="wb-s">Нажимай по порядку. Запиши, что замечаешь.</div><div id="groundSteps"></div><button class="wbtn" style="margin-top:20px" onclick="resetGround()">Начать заново</button></div>
+<div class="note rv"><strong>Важно:</strong> Если тревога серьёзно влияет на жизнь — обратись к специалисту. Это не слабость, это мудрость.</div></section>
+<div class="divider"></div>
+<section class="sec" id="program"><div class="rv"><div class="sec-label">Программа</div><h2 class="sec-title">14 дней: от понимания тревоги к свободе</h2><p class="sec-desc">Каждый день — одна тема, одна практика. 15 минут.</p></div><div class="wtabs rv"><button class="wtab on" onclick="showW(1)">Неделя 1: Понять и успокоить</button><button class="wtab" onclick="showW(2)">Неделя 2: Перестроить и закрепить</button></div><div class="dtl" id="dCont"></div></section>
+<div class="divider"></div>
+<section class="sec" id="tools"><div class="rv"><div class="sec-label">Инструменты</div><h2 class="sec-title">Виджеты самопомощи</h2><p class="sec-desc">Используй в любой момент.</p></div>
+<div class="wb rv"><div class="sec-label">Термометр тревоги</div><div class="wb-t">Как ты сейчас?</div><div class="wb-s">Двигай ползунок. Осознание — первый шаг.</div><div class="meter-val" id="mVal">5</div><div class="meter-track" id="mTrack"><div class="meter-fill" id="mFill" style="width:50%;background:var(--gold)"></div></div><div class="meter-labels"><span>Спокойствие</span><span>Напряжение</span><span>Сильная тревога</span></div><div class="meter-msg" id="mMsg">Середина шкалы</div></div>
+<div class="wb rv"><div class="sec-label">Сканирование тела</div><div class="wb-t">Где хранится напряжение?</div><div class="wb-s">Нажимай на зону, следуй инструкции.</div><div class="body-parts" id="bParts"></div><div class="bp-instr" id="bpInstr">Выбери зону тела.</div><div class="bp-prog"><div class="bp-prog-fill" id="bpProg" style="width:0%"></div></div></div>
+<div class="wb rv"><div class="sec-label">Дневник мыслей</div><div class="wb-t">Допрос тревожной мысли</div><div class="wb-s">Запиши — и проведи через 4 вопроса.</div><div class="tj-label">Тревожная мысль</div><textarea class="tj-field" placeholder="«Я не справлюсь»" rows="2"></textarea><div class="tj-arrow">↓</div><div class="tj-label">Факт или предположение?</div><textarea class="tj-field" placeholder="Есть доказательства?" rows="2"></textarea><div class="tj-arrow">↓</div><div class="tj-label">Что бы ты сказал(а) другу?</div><textarea class="tj-field" placeholder="Мы добрее к другим..." rows="2"></textarea><div class="tj-arrow">↓</div><div class="tj-label">Реальная вероятность?</div><textarea class="tj-field" placeholder="90%? Или 5%?" rows="2"></textarea><div class="tj-arrow">↓</div><div class="tj-label" style="color:var(--glow)">✨ Честная версия</div><textarea class="tj-field" style="border-color:var(--dim);min-height:80px" placeholder="Перепиши честно..." rows="3"></textarea></div></section>
+<div class="divider"></div>
+<section class="sec"><div class="rv"><div class="sec-label">Прогресс</div><h2 class="sec-title">Трекер 14 дней</h2></div><div class="tracker rv" id="trGrid"></div></section>
+<div class="divider"></div>
+<section class="aff"><div class="rv"><div class="sec-label">Напоминание</div><div style="max-width:600px;margin:0 auto;padding:48px;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="aff-txt" id="affT"></div><div class="aff-sub" id="affS"></div></div><div class="aff-nav" id="affN"></div></div></section>
+<div class="divider"></div>
+<section class="sec" id="tests"><div class="rv"><div class="sec-label">Психологические тесты</div><h2 class="sec-title">Узнай свой уровень тревоги</h2><p class="sec-desc">Научно-обоснованные экспресс-тесты. Помогут оценить текущее состояние и отслеживать прогресс.</p></div>
+<div class="wtabs rv"><button class="wtab on" data-test="gad">GAD-7: Тревога</button><button class="wtab" data-test="phq">PHQ-9: Настроение</button><button class="wtab" data-test="pdss">PDSS: Паника</button></div>
+<div id="testContainer" class="rv"></div>
+<div id="testResult" class="rv" style="display:none"></div>
+</section>
+<div class="divider"></div>
+<footer class="foot"><div class="rv"><p class="foot-q">Ты справишься.<br>Ты уже справляешься.<br><em style="color:var(--accent)">И ты — не один(а).</em></p><p class="foot-s">ВЫДОХНИ · 14 дней от тревоги к спокойствию</p><p class="foot-n">Инструмент самопомощи. Не заменяет профессиональную помощь.</p></div></footer>
+
+
+<script>
+// ============================================================
+// COURSE DATA — deep, detailed exercises focused on anxiety/panic
+// ============================================================
+const D=[
+{day:1,title:"Что такое тревога и почему она не враг",
+emp:"Ты чувствуешь тревогу — и первая мысль: «Со мной что-то не так». Ты смотришь на других и думаешь: «Они справляются, а я нет». Но вот что важно: тревога — не поломка. Это древнейший механизм выживания, который сейчас работает слишком активно. Ты не слабый(ая). Твоя система просто перегружена.",
+exp:"Миндалевидное тело (амигдала) — крошечная структура в мозге размером с миндальный орех — отвечает за распознавание угроз. Когда она замечает опасность, запускается каскад: выброс адреналина и кортизола, учащение пульса, напряжение мышц, обострение чувств. Это помогало нашим предкам убегать от хищников. Проблема в том, что амигдала не отличает реального тигра от непрочитанного сообщения от начальника. Она реагирует одинаково. А в современном мире «тигры» повсюду — дедлайны, соцсети, новости, конфликты. Амигдала застряла в положении «включено». И это то, что мы будем менять — не за один день, а постепенно, практика за практикой.",
+prc:"«Дневник наблюдателя» — твоё первое задание, и оно проще, чем кажется. Сегодня ты не пытаешься ничего менять, лечить или исправлять. Ты просто наблюдаешь.\n\nШаг 1: Заведи блокнот или заметку в телефоне.\nШаг 2: Каждый раз, когда замечаешь тревогу (любой интенсивности), запиши:\n— Время (например, 14:30)\n— Ситуация (что происходило? «Читал(а) рабочий чат»)\n— Тело (где чувствую? «Ком в горле, руки холодные»)\n— Мысль (что крутилось в голове? «Меня подставят»)\n— Уровень 1–10 (где 1 — лёгкое беспокойство, 10 — паника)\n\nШаг 3: Вечером перечитай записи. Не анализируй — просто посмотри. Сколько раз за день? В какое время чаще? Есть ли повторяющиеся ситуации?\n\nВажно: не пытайся «правильно» заполнить. Даже 3 записи за день — это уже ценные данные.",
+res:"К вечеру ты увидишь свою тревогу на бумаге — впервые объективно, а не изнутри хаоса. Многие замечают: «Оказывается, тревога приходит не всё время — у неё есть конкретные моменты». Это первый сдвиг от ощущения «со мной что-то фундаментально не так» к «я начинаю понимать, как это работает». Сам акт наблюдения снижает интенсивность — это доказанный эффект, который в психологии называют «аффективная маркировка».",
+rem:"Ты не обязан(а) чувствовать себя лучше после первого дня. Ты обязан(а) только одно: начать замечать. Всё остальное — следствие."},
+
+{day:2,title:"Дыхание: твой пульт управления нервной системой",
+emp:"Когда тревога захлёстывает — ты чувствуешь, что не контролируешь ничего. Мысли несутся, сердце колотится, тело сжимается. Но есть одна вещь, которую ты контролируешь всегда: своё дыхание. И через него — всю нервную систему.",
+exp:"Вегетативная нервная система имеет два «режима»: симпатический (активация, стресс, «бей-или-беги») и парасимпатический (покой, восстановление, «отдых-и-переваривание»). При тревоге симпатика доминирует. Блуждающий нерв (вагус) — главный канал парасимпатики — проходит от ствола мозга через шею, грудь до кишечника. Когда выдох длиннее вдоха, вагус активируется и посылает сигнал: «Всё безопасно. Можно расслабиться». Это не метафора — замедление пульса регистрируется на ЭКГ через 30 секунд медленного дыхания. Ты буквально переключаешь биологический тумблер.",
+prc:"Сегодня ты освоишь три техники дыхания. Попробуй все три и выбери ту, которая подходит больше.\n\nТехника 1 — «4-7-8» (самая мощная для тревоги):\nСядь удобно, спина прямая. Положи кончик языка за верхние передние зубы.\n— Вдох через нос: считай до 4\n— Задержка: считай до 7\n— Выдох через рот (со звуком «шшш»): считай до 8\nПовтори 4 цикла. Если 7 секунд задержки слишком много — начни с 4-4-6.\n\nТехника 2 — «Квадрат» (для фоновой тревоги в течение дня):\n— Вдох 4 — Задержка 4 — Выдох 4 — Задержка 4\n5 циклов. Можно делать незаметно на совещании, в транспорте.\n\nТехника 3 — «Удлинённый выдох» (самая простая, для начинающих):\n— Вдох 3 — Выдох 6\n6 циклов. Фокус только на длине выдоха.\n\nИспользуй виджет «Дыхание спокойствия» выше — он проведёт тебя через технику 4-7-8 с визуальным и числовым сопровождением.\n\nРежим практики: утром после пробуждения + вечером перед сном + в любой момент тревоги.",
+res:"После первого же цикла ты почувствуешь: пульс замедляется, плечи опускаются, в груди становится просторнее. Это не самовнушение — это физиология. У тебя теперь есть кнопка, которая работает за 60 секунд. В любом месте. Без таблеток, без оборудования, без чьей-то помощи.",
+rem:"Если считать сложно или голова кружится — уменьшай цифры. 3-4-5 вместо 4-7-8. Суть одна: выдох длиннее вдоха. Всё остальное — настройка."},
+
+{day:3,title:"Тело как хранилище: отпускаем мышечную броню",
+emp:"Обрати внимание прямо сейчас: твои плечи — они подняты или расслаблены? Челюсть — сжата? Руки — в кулаках? Живот — напряжён? Большинство людей с хронической тревогой обнаруживают: тело постоянно готово к удару, которого нет. Мышцы сжались в «броню» — и забыли, как расслабляться.",
+exp:"Эдмунд Якобсон в 1930-х годах обнаружил связь: мышечное напряжение и тревога — улица с двусторонним движением. Тревога напрягает мышцы, но и напряжённые мышцы посылают мозгу сигнал: «Мы в опасности». Порочный круг. Прогрессивная мышечная релаксация (ПМР) разрывает его через парадокс: мы НАМЕРЕННО усиливаем напряжение до предела, а потом РЕЗКО отпускаем. Контраст даёт мышцам «образец» расслабления, который они забыли. Исследования показывают: 8 недель ПМР снижают уровень тревоги на 40–60% — сравнимо с медикаментозной терапией.",
+prc:"Полная практика ПМР (15 минут). Используй виджет «Сканирование тела» ниже — он проведёт по каждой зоне.\n\nПодготовка: ляг на спину или сядь в удобное кресло. Закрой глаза. 3 глубоких вдоха.\n\nДля каждой зоны — 3 фазы:\n1. НАПРЯЖЕНИЕ (7 секунд): напряги эту группу мышц МАКСИМАЛЬНО. Не до боли, но сильно. Сфокусируйся на ощущении сжатия.\n2. СБРОС (мгновенно): разом отпусти всё напряжение. Не постепенно — а как будто обрезал(а) верёвку.\n3. НАБЛЮДЕНИЕ (15 секунд): замри. Почувствуй разницу. Тепло? Покалывание? Тяжесть? Лёгкость? Просто замечай.\n\nПорядок зон:\n— Лицо: сморщь лицо, сожми глаза, стисни зубы\n— Шея/плечи: подними плечи к ушам максимально высоко\n— Руки/кисти: сожми кулаки и напряги бицепсы\n— Грудь: глубокий вдох, задержи, напряги грудные мышцы\n— Живот: втяни живот, напряги пресс как перед ударом\n— Спина: мягко прогнись, сведи лопатки\n— Ноги: выпрями, напряги бёдра, квадрицепсы, голени\n— Ступни: подожми пальцы ног, напряги свод стопы\n\nПосле всех зон: полежи 2–3 минуты, ничего не делая. Дыши свободно. Почувствуй тело целиком.",
+res:"Физическое облегчение, которое описывают как «тело стало мягким» или «как будто я был(а) в панцире и его сняли». Многие поражены тем, насколько сильным было привычное напряжение — они его просто не замечали. После ПМР уровень кортизола снижается на 25%. Этот эффект длится 2–4 часа.",
+rem:"Делай ПМР ежедневно перед сном — это станет ритуалом. Через неделю тело начнёт расслабляться быстрее и глубже. Если в какой-то зоне больно — пропусти её. Мы не преодолеваем тело, мы заботимся о нём."},
+
+{day:4,title:"Когнитивные ловушки: как тревожный мозг врёт",
+emp:"«А вдруг меня уволят?» «Все заметили, что я покраснел(а)». «Если я не проверю это ещё раз — случится катастрофа». Эти мысли ощущаются как абсолютная истина. Но сегодня ты узнаешь, что тревога использует набор трюков, которые повторяются снова и снова. И когда ты знаешь трюки — они перестают работать.",
+exp:"Аарон Бек, основатель когнитивной терапии, выявил систематические ошибки мышления — когнитивные искажения. При тревоге их шесть основных:\n\n1. КАТАСТРОФИЗАЦИЯ — ты берёшь маленькую ситуацию и раздуваешь до апокалипсиса. «Я ошибся в письме → Меня уволят → Я никогда не найду работу → Я останусь на улице».\n\n2. ЧТЕНИЕ МЫСЛЕЙ — ты уверен(а), что знаешь, что думают другие. «Она так посмотрела — точно думает, что я глупый(ая)». На самом деле ты интерпретируешь нейтральные сигналы через фильтр тревоги.\n\n3. ЧЁРНО-БЕЛОЕ МЫШЛЕНИЕ — всё или ничего. «Если я не сделаю идеально — это полный провал». Нет серого. Нет «достаточно хорошо».\n\n4. ФИЛЬТР НЕГАТИВА — 100 хороших отзывов + 1 плохой = «Всё плохо, я ужасен(на)». Мозг отбрасывает 99% позитива и зацикливается на 1% негатива.\n\n5. ЭМОЦИОНАЛЬНАЯ ЛОГИКА — «Я чувствую страх, значит, мне угрожает опасность». Но чувства — не доказательства. Ты можешь чувствовать страх на американских горках, зная, что ты в безопасности.\n\n6. «А ВДРУГ» — бесконечная генерация сценариев. «А вдруг опоздаю? А вдруг забуду? А вдруг заболею?» Мозг не ищет решений — он генерирует угрозы.",
+prc:"«Суд над мыслью» — техника когнитивной реструктуризации. Используй виджет «Дневник мыслей» на этой странице.\n\nШаг 1: Запиши тревожную мысль дословно. Не смягчай. Как она звучит в голове.\n\nШаг 2: Определи ловушку. Какое из 6 искажений это? (часто — комбинация)\n\nШаг 3: Допрос — задай мысли 4 вопроса:\n— ФАКТ или ПРЕДПОЛОЖЕНИЕ? Есть ли реальные доказательства? Могу ли я это доказать в суде?\n— ЧТО БЫ Я СКАЗАЛ(А) ДРУГУ? Если бы близкий человек сказал мне это о себе — что бы я ответил(а)?\n— РЕАЛЬНАЯ ВЕРОЯТНОСТЬ? Не «чувствую, что 90%», а по фактам — какой процент?\n— САМЫЙ ВЕРОЯТНЫЙ ИСХОД? Не худший, не лучший — а самый реалистичный?\n\nШаг 4: Перепиши мысль в честную версию. Не «позитивную» — честную.\n\nПример:\n— Исходная: «Я завалю презентацию и все поймут, что я некомпетентен(на)»\n— Ловушка: катастрофизация + чтение мыслей\n— Факт или нет? Нет доказательств. Прошлые презентации прошли нормально.\n— Другу? «Ты готовился(лась). Ты знаешь материал. Одна нервная презентация ≠ некомпетентность»\n— Вероятность? 5–10% что будет плохо. 90% — нормально или хорошо.\n— Честная версия: «Я нервничаю перед презентацией — это нормально. Я готов(а) и справлюсь достаточно хорошо».\n\nСделай это с ТРЕМЯ мыслями сегодня. Чем больше практикуешь — тем автоматичнее становится «ловля» ловушек.",
+res:"Момент озарения: впервые ты ВИДИШЬ, что тревожная мысль — не факт, а привычный сценарий. Она не исчезнет мгновенно, но потеряет убедительность. Как фокус, секрет которого ты узнал(а) — он больше не впечатляет.",
+rem:"Цель — не «думать позитивно». Это было бы ещё одной ловушкой. Цель — думать ТОЧНО. Реалистично. Без катастрофизации, но и без розовых очков."},
+
+{day:5,title:"Паническая атака: пошаговый протокол",
+emp:"Сердце бьётся так, что слышно в ушах. Руки немеют. Грудь сдавливает. Воздуха не хватает. Кажется — это инфаркт, или ты сходишь с ума, или сейчас потеряешь сознание. Если ты когда-либо переживал(а) это — ты не одинок(а). И самое важное, что ты должен(а) знать: паническая атака НЕ ОПАСНА для жизни. Ни один человек в истории медицины не умер от панической атаки. Тело ошибается. И сегодня ты получишь протокол, который работает.",
+exp:"При панической атаке происходит «каскад ложной тревоги»:\n\n1. Триггер (иногда неосознанный) активирует миндалину\n2. Миндалина запускает симпатическую нервную систему\n3. Выброс адреналина: пульс 120+, дыхание учащается, мышцы сжимаются\n4. Гипервентиляция (слишком частое дыхание) вызывает покалывание, головокружение, ощущение нереальности\n5. Эти симптомы ПУГАЮТ — мозг интерпретирует их как подтверждение опасности\n6. Страх усиливает симптомы → симптомы усиливают страх → лавина\n\nВот почему паника чувствуется как смерть — но это баг, не фича. Тело реагирует так, будто ты убегаешь от тигра. Все симптомы АДАПТИВНЫ: учащённый пульс качает кровь к мышцам для бега, онемение рук — кровь ушла к крупным мышцам, головокружение — от гипервентиляции.\n\nСредняя продолжительность: 5–15 минут. Максимум: 30 минут. Она заканчивается САМА — потому что адреналин метаболизируется. Твоя задача — не остановить панику (это усиливает борьбу), а ПЕРЕЖИДАТЬ волну, помогая телу замедлиться.",
+prc:"ПРОТОКОЛ «СТОП-ПАНИКА» — запомни, сохрани в телефон, распечатай.\n\n1. ПРИЗНАЙ: Скажи ВСЛУХ: «Это паническая атака. Она не опасна. Она пройдёт через несколько минут. Я не умираю, я не схожу с ума. Моё тело ошибается.» — Проговаривание вслух активирует префронтальную кору, которая «тормозит» миндалину.\n\n2. ЗАЗЕМЛИСЬ: Ноги на пол — НАДАВИ ступнями. Почувствуй твёрдую поверхность. Возьми в руки что-нибудь — ключи, ручку, ткань. Сожми. Почувствуй текстуру. Это возвращает внимание из головы в тело.\n\n3. ДЫШИ МЕДЛЕННО: Рука на живот. Вдох через нос на 4 счёта. Выдох через рот на 6–8 счётов. СЧИТАЙ ВСЛУХ — это не даёт мозгу генерировать катастрофы. Фокус: не глубокое дыхание, а МЕДЛЕННОЕ. Глубокое усиливает гипервентиляцию.\n\n4. ХОЛОД: Если есть доступ — приложи лёд или холодную воду к запястьям, шее, вискам. Или плесни холодной водой на лицо. Это активирует «нырятельный рефлекс» — рефлекторное замедление пульса на 10–25%. Работает за 15 секунд.\n\n5. ЗАЗЕМЛЕНИЕ 5-4-3-2-1 (используй виджет выше):\n— Назови ВСЛУХ 5 предметов, которые видишь\n— 4 звука, которые слышишь\n— 3 ощущения (ткань одежды, температура, поверхность стула)\n— 2 запаха\n— 1 вкус\n\n6. ЖИЗНЬ: Двигайся. Встань, пройдись, потянись. Движение сжигает адреналин. Пей воду маленькими глотками.\n\n7. ЖИЗНЬ: Подожди 5–10 минут. Дыши. Атака пройдёт. Она ВСЕГДА проходит.",
+res:"Ты больше не безоружен(на). У тебя есть чёткий, пошаговый план. И парадокс: само наличие плана снижает частоту атак. Потому что часть паники — это паника о панике. Когда ты знаешь, что делать — страх перед атакой ослабевает.",
+rem:"Если панические атаки случаются чаще 1 раза в неделю или ты начинаешь избегать мест из-за страха приступа — обратись к психотерапевту. Это не слабость, а правильное решение. Панические расстройства отлично поддаются терапии (КПТ)."},
+
+{day:6,title:"Карта триггеров: знай свои минные поля",
+emp:"Иногда кажется, что тревога приходит ниоткуда — как удар молнии в чистое небо. Но почти всегда у неё есть конкретный пусковой механизм — триггер. Просто ты его не замечаешь, потому что он стал привычным. Сегодня мы составим твою персональную карту триггеров — и лишим тревогу элемента неожиданности.",
+exp:"Триггеры делятся на 4 категории:\n\nВНЕШНИЕ СИТУАЦИОННЫЕ: определённые места (метро, торговые центры, лифты), ситуации (публичные выступления, конфликты, ожидание), время суток (утро — кортизол на пике, вечер — накопленная усталость).\n\nСОЦИАЛЬНЫЕ: конкретные люди или типажи (начальник, критикующий родственник), групповые ситуации, телефонные звонки, непрочитанные сообщения.\n\nФИЗИОЛОГИЧЕСКИЕ: кофеин (имитирует адреналин), алкоголь (на следующий день усиливает тревогу), недосып, голод, духота, учащённый пульс от физической нагрузки (тело путает с тревогой).\n\nВНУТРЕННИЕ: определённые мысли-темы (деньги, здоровье, будущее), воспоминания, телесные ощущения (если учащённый пульс → «А вдруг это приступ?» → паника).\n\nВажно: триггер ≠ причина. Триггер — это пусковой механизм. Знать его — значит иметь возможность подготовиться.",
+prc:"«Карта минных полей» — подробное картографирование.\n\nВозьми большой лист бумаги. Раздели на 4 квадранта:\n\n1. СИТУАЦИИ-ТРИГГЕРЫ\nЗапиши все ситуации, в которых тревога усиливается. Будь конкретен(на): не «работа», а «совещания по понедельникам», не «люди», а «разговоры с мамой о моих планах».\n\n2. ТЕЛЕСНЫЕ ТРИГГЕРЫ\nЗапиши физические ощущения, которые запускают тревогу или панику: учащённый пульс, головокружение, жар, ком в горле. У многих людей с паническим расстройством — сам страх телесных ощущений является главным триггером.\n\n3. МЫСЛИ-ТРИГГЕРЫ\nТемы, которые мгновенно включают тревогу: здоровье, деньги, отношения, будущее. Конкретные фразы-триггеры: «А вдруг...», «Что, если...»\n\n4. ФАКТОРЫ-УСИЛИТЕЛИ\nЧто усиливает базовый уровень тревоги: кофе, недосып, алкоголь, скроллинг новостей, определённая музыка, голод.\n\nДля каждого триггера добавь:\n— Обычный уровень тревоги (1–10)\n— Что я обычно делаю в ответ (избегаю? терплю? паникую?)\n— Что я МОГУ сделать (дыхание? заземление? подготовиться заранее?)\n\nЭта карта — не приговор, а навигатор. Повесь её на видное место.",
+res:"Ты увидишь свою тревогу как систему — с конкретными входами и выходами. Вместо аморфного «мне всегда тревожно» появится чёткое «тревога приходит в этих 5–7 ситуациях, и вот что я могу делать». Это колоссальный сдвиг от беспомощности к управлению.",
+rem:"Карта будет неполной — и это нормально. Дополняй её в ближайшие недели. Чем детальнее карта, тем меньше «неожиданных» приступов тревоги."},
+
+{day:7,title:"Окно допустимости: мягко расширяем зону комфорта",
+emp:"Ты уже 7 дней на пути. Ты умеешь дышать, заземляться, ловить мыслительные ловушки, у тебя есть протокол при панике и карта триггеров. Сегодня — качественно новый шаг. Мы будем мягко, безопасно расширять диапазон ситуаций, с которыми ты можешь справиться.",
+exp:"Дэн Сигел ввёл понятие «окно допустимости» (window of tolerance) — это зона, внутри которой нервная система работает нормально: ты думаешь, чувствуешь, действуешь. Выше окна — гиперактивация (паника, тревога, гнев). Ниже — гипоактивация (оцепенение, апатия, диссоциация).\n\nТревога сужает это окно. То, что раньше было нормальным (позвонить по телефону, зайти в магазин, поехать в метро) — теперь вызывает выход за пределы окна.\n\nНо окно можно расширить. Метод — «экспозиция с предотвращением реагирования»: ты НАМЕРЕННО, КОНТРОЛИРУЕМО, В СВОЁМ ТЕМПЕ встречаешься с тревожной ситуацией, используя инструменты безопасности. Каждый раз, когда тревога поднялась — и ты справился(лась) — окно расширяется.",
+prc:"«Лестница экспозиции» — строишь и поднимаешься по одной ступеньке за раз.\n\nШаг 1: Выбери ОДНУ ситуацию, которую ты избегаешь из-за тревоги.\nНапример: телефонные звонки, выступление перед группой, поездка в метро, общение с незнакомыми.\n\nШаг 2: Раздели её на 5–7 ступеней от самой лёгкой до самой сложной.\nПример (страх звонков):\n1. Набрать номер справочной и положить трубку (тревога 2/10)\n2. Позвонить в справочную, задать один вопрос (3/10)\n3. Позвонить другу на 3 минуты (4/10)\n4. Сделать рабочий звонок знакомому коллеге (5/10)\n5. Позвонить по рабочему вопросу незнакомому человеку (6/10)\n6. Сделать сложный звонок (жалоба, просьба, обсуждение) (7/10)\n7. Инициировать звонок начальнику с предложением (8/10)\n\nШаг 3: Сегодня сделай ТОЛЬКО ступень 1. Перед ней — 4 цикла дыхания 4-7-8. Во время — если тревога растёт, дыши. После — запиши: «Уровень тревоги до: __, во время: __, через 5 минут после: __».\n\nШаг 4: Похвали себя. Серьёзно. Вслух скажи: «Я это сделал(а)».\n\nПравило: переходи на следующую ступень только когда текущая перестаёт вызывать тревогу выше 3/10.",
+res:"Маленькая победа — но настоящая. Ты доказал(а) себе: «Я МОГУ». Это переживание дороже любой теории. С каждой ступенью окно допустимости расширяется — и то, что казалось невозможным, становится нормальным.",
+rem:"Если ступень 1 слишком сложна — разбей её на ещё более мелкие шаги. Нет «слишком маленького» шага. Есть шаг, который ты МОЖЕШЬ сделать сейчас."},
+
+{day:8,title:"Сон без тревоги: как разорвать порочный круг",
+emp:"Ложишься — и мысли не останавливаются. Прокручиваешь день. Тревожишься о завтра. Считаешь часы до будильника, что только усиливает панику. Утром — разбит(а). А недосып делает тревогу ещё сильнее.",
+exp:"Связь сна и тревоги — двустороняя ловушка. Одна ночь плохого сна повышает активность миндалины на 60% (исследование Мэтью Уокера, Калифорнийский университет). Префронтальная кора — «тормоз» для тревоги — работает на 40% слабее. Итого: после бессонной ночи ты буквально становишься более тревожным(ой) биологически. А тревога мешает заснуть → и круг замыкается.\n\nТри отдельные техники разрывают этот круг в трёх точках: перед сном, в кровати, и при ночном пробуждении.",
+prc:"ВЕЧЕРНИЙ РИТУАЛ — выполняй каждый день за 30–60 минут до сна:\n\n1. «Мысленный дамп» (5 минут): Возьми бумагу. Запиши ВСЁ, что крутится в голове — задачи на завтра, тревоги, незаконченные дела. Не организуй — просто выгрузи. Закрой блокнот и скажи: «Это записано. Мозг может отпустить.» Исследование показало: «дамп» сокращает время засыпания на 9 минут в среднем.\n\n2. «Цифровой закат» (за 30 мин): Телефон — экраном вниз или в другую комнату. Голубой свет блокирует мелатонин (гормон сна). Это не совет, а биохимия.\n\n3. «Дыхание 4-7-8 лёжа» (4 цикла): Лёжа на спине, руки вдоль тела. 4 полных цикла. Фокус только на счёте.\n\nВ КРОВАТИ — если не можешь заснуть:\n\n4. «Мысленное сканирование»: Начни с пальцев ног. Мысленно «пройдись» вверх по телу — не напрягая мышцы, а просто замечая каждую зону и говоря ей: «Расслабься». Пальцы → ступни → голени → бёдра → живот → грудь → руки → шея → лицо → макушка. Большинство людей засыпают, не дойдя до головы.\n\n5. «Правило 20 минут»: Если через 20 минут не заснул(а) — встань. Перейди в другую комнату. Сделай что-то скучное (читай нехудожественную книгу, складывай носки) при тусклом свете. Вернись в кровать, когда почувствуешь сонливость. Это разрывает ассоциацию «кровать = тревога».\n\nПРИ НОЧНОМ ПРОБУЖДЕНИИ:\n\n6. Не смотри на часы. Серьёзно. Подсчёт «сколько часов осталось» — прямой путь к панике. Перевернись на другой бок. Дыхание 4-7-8. Мысленное сканирование.",
+res:"Засыпание ускоряется. Качество сна улучшается. Через 3–5 дней ежедневного ритуала утреннее ощущение тревоги заметно слабеет — потому что восстановленный мозг лучше справляется с нагрузкой.",
+rem:"Не пытайся сделать всё идеально с первого дня. Начни с «мысленного дампа» и отключения телефона — этих двух вещей уже достаточно для заметного сдвига."},
+
+{day:9,title:"Биохимия тревоги: кофеин, сахар, движение",
+emp:"Иногда мы ищем глубокие психологические причины тревоги — а ответ проще. Три чашки кофе. Пропущенный обед. Неделя без прогулок. Я не обесцениваю твои чувства — тревога реальна. Но тело — фундамент, и без него любые техники работают вполовину.",
+exp:"Три биохимических рычага тревоги:\n\nКОФЕИН: блокирует аденозин (гормон сонливости) и стимулирует выброс адреналина — того самого гормона, что при панике. 400+ мг кофеина в день (3–4 чашки) = искусственная тревога. Период полувыведения кофеина — 5–6 часов: кофе в 14:00 = кофеин в крови до 20:00–22:00.\n\nСАХАРНЫЕ КАЧЕЛИ: быстрые углеводы (сладкое, белый хлеб) → резкий скачок сахара → инсулиновый ответ → резкое падение → дрожь, сердцебиение, раздражительность, слабость. Тело НЕ ОТЛИЧАЕТ эти симптомы от тревоги. Многие «панические атаки» — это гипогликемия.\n\nДВИЖЕНИЕ: 20 минут аэробной нагрузки (быстрая ходьба, бег, плавание) снижают кортизол и повышают GABA (гамма-аминомасляная кислота) — тот самый нейромедиатор, на который действуют бензодиазепины (лекарства от тревоги). То есть прогулка = натуральный транквилизатор.",
+prc:"ЭКСПЕРИМЕНТ «7 дней базы» — начинай сегодня.\n\n1. КОФЕИН: Сократи вдвое. Если пьёшь 4 чашки — перейди на 2. После 12:00 — только декаф или травяной чай. Не убирай резко — будет головная боль. Снижай постепенно.\n\n2. ЕДА: Ешь каждые 3–4 часа. Не пропускай приёмы. К каждому добавь белок (яйца, орехи, мясо, бобовые) и сложные углеводы (крупы, овощи) — они стабилизируют сахар. Завтрак обязателен.\n\n3. ДВИЖЕНИЕ: 20 минут в день. Не спорт — движение. Прогулка на свежем воздухе считается. Танцы дома считаются. Йога считается. Важно: каждый день, не раз в неделю.\n\n4. ВОДА: 1.5–2 литра в день. Обезвоживание повышает кортизол.\n\nВЕДИ ДНЕВНИК: Каждый вечер отмечай — кофеин, еда, движение, вода. Рядом — уровень тревоги за день (1–10). Через 7 дней сравни.",
+res:"Многие поражены результатом: «Я думал(а), у меня тревожное расстройство, а оказалось — я пил(а) 5 чашек кофе и ел(а) раз в день». Базовый уровень тревоги снижается на 20–30% просто от нормализации биохимии.",
+rem:"Это не «вместо» психологических техник, а «вместе с». Ты строишь фундамент, на котором всё остальное работает лучше."},
+
+{day:10,title:"Парадокс контроля: отпустить, чтобы обрести покой",
+emp:"Тревожные люди — мастера контроля. Проверяют по 10 раз. Планируют каждый сценарий. Перечитывают сообщение 5 раз перед отправкой. И всё равно тревожатся — потому что чем больше контролируешь, тем яснее видишь: контролировать всё невозможно.",
+exp:"Парадокс тревоги: попытка контролировать её — усиливает её. «Не думай о белом медведе» — и он единственное, о чём ты думаешь (эксперимент Вегнера). «Расслабься!» — и тело сжимается ещё сильнее.\n\nПринятие (acceptance) в контексте терапии ACT (Acceptance and Commitment Therapy) — это НЕ пассивность, НЕ смирение и НЕ «мне всё равно». Принятие — это стратегическое решение: «Я чувствую тревогу. Это неприятно. Но я не обязан(а) её исправлять прямо сейчас. Я могу функционировать, даже чувствуя тревогу.»\n\nМетафора: представь, что тревога — это радиопомеха. Ты можешь потратить всю энергию, пытаясь выключить радио (борьба). А можешь — уменьшить громкость и продолжить заниматься делами (принятие). Помеха не исчезла — но перестала управлять тобой.",
+prc:"Два упражнения на принятие:\n\n1. «ДВА СПИСКА» (10 минут)\nРаздели лист пополам.\nЛЕВАЯ КОЛОНКА: «Что я РЕАЛЬНО МОГУ контролировать» — своё дыхание, свои действия, к кому обращаюсь за помощью, как забочусь о теле, свою реакцию на события.\nПРАВАЯ КОЛОНКА: «Что я НЕ МОГУ контролировать» — чужие мысли и действия, прошлое, погоду, мировые события, чужие чувства, болезни, будущее.\n\nДля каждого пункта в правой колонке произнеси вслух: «Я отпускаю попытку контролировать это. Я направляю свою энергию туда, где она реально работает.» Повтори 3 раза для каждого пункта.\n\n2. «НАБЛЮДЕНИЕ ЗА ТРЕВОГОЙ» (5 минут)\nЗакрой глаза. Когда тревога придёт (или если она уже здесь) — не борись с ней. Вместо этого:\n— Представь её как облако, проплывающее по небу. Ты — небо, она — облако.\n— Скажи: «Я замечаю тревогу. Она здесь. Это неприятно, но не опасно. Она пройдёт, как проходили все предыдущие.»\n— Не пытайся прогнать. Просто наблюдай. Как учёный наблюдает за явлением.\n— Через 3–5 минут обрати внимание: изменилась ли интенсивность?",
+res:"Многие описывают ощущение как «сброс тяжести» — когда осознаёшь, что не обязан(а) контролировать то, что тебе неподвластно. Парадоксально: отпуская контроль над тревогой, ты получаешь больше контроля над своей жизнью.",
+rem:"Принятие — не одноразовый акт, а навык. Он укрепляется с практикой. Каждый раз, когда ты замечаешь тревогу без борьбы — нейронные связи перестраиваются."},
+
+{day:11,title:"Безопасное место: создаём внутреннее убежище",
+emp:"Когда тревога накрывает — ты можешь быть в метро, на совещании, в толпе. Физически ты не можешь уйти. Но мысленно — ты можешь быть в самом безопасном, спокойном месте на Земле. Это не эзотерика — это нейронаука.",
+exp:"Функциональная МРТ показывает: когда человек ярко, детально представляет спокойное место — мозг активирует БУКВАЛЬНО ТЕ ЖЕ зоны, что при реальном нахождении там. Визуальная кора «видит» пляж, слуховая — «слышит» волны, соматосенсорная — «чувствует» тёплый песок. Для нервной системы разницы нет.\n\nПарасимпатическая нервная система активируется. Пульс замедляется. Кортизол падает. Мышцы расслабляются. Всё это — от 3–5 минут визуализации. Ты создаёшь «якорь безопасности» — нейронный паттерн, к которому можешь обратиться в любой момент.",
+prc:"«Создание внутреннего убежища» — 15 минут, один раз. Потом — мгновенный доступ навсегда.\n\nПОДГОТОВКА: Включи один из звуковых ландшафтов (кнопка «Атмосфера» внизу справа). Сядь или ляг удобно. Закрой глаза. 4 цикла дыхания 4-7-8.\n\nШаг 1 — МЕСТО: Представь место, где тебе абсолютно хорошо. Это может быть реальное (бабушкин дом, берег моря в отпуске, лесная поляна) или выдуманное. Не спеши — пусть образ сам проявится.\n\nШаг 2 — ЗРЕНИЕ: Что ты видишь? Детально. Цвета, свет (мягкий? золотистый? голубой?), формы, расстояния. Что справа? Слева? Вдали? Рассмотри каждую деталь.\n\nШаг 3 — СЛУХ: Что ты слышишь? Волны? Ветер в листве? Тишину? Птиц? Потрескивание костра? Позволь звукам «включиться».\n\nШаг 4 — ТЕЛО: Что ты чувствуешь кожей? Температуру воздуха, поверхность под тобой (мягкий песок? трава? мягкое одеяло?), ветерок.\n\nШаг 5 — ЗАПАХ: Какие запахи? Хвоя? Морской воздух? Свежий хлеб? Цветы?\n\nШаг 6 — ЯКОРЬ: Когда образ станет ярким — сожми большой и указательный палец вместе. Держи 10 секунд. Это создаёт «кинестетический якорь» — связь между жестом и состоянием. Через несколько повторений достаточно будет сжать пальцы — и состояние начнёт воспроизводиться автоматически.\n\nПобудь в своём месте 5 минут. Выходи медленно.\n\nДОСТУП: В любой момент тревоги — закрой глаза на 30–60 секунд, сожми пальцы, и «зайди» в своё место.",
+res:"У тебя теперь есть внутреннее убежище. Портативное, бесплатное, мгновенное. Многие описывают, что даже 30 секунд визуализации в разгар тревоги снижают интенсивность на 2–3 балла.",
+rem:"Чем чаще ты «заходишь» в своё место — тем быстрее и ярче активируется якорь. Практикуй ежедневно перед сном."},
+
+{day:12,title:"Тревога в отношениях: перестать прятаться",
+emp:"Ты извиняешься за свою тревогу. Скрываешь панику от близких. Отменяешь встречи и придумываешь причины. Чувствуешь себя обузой. А потом — злишься на себя за слабость. Хватит нести это в одиночку.",
+exp:"Тревога в отношениях создаёт два деструктивных паттерна:\n\n1. СКРЫТИЕ: ты прячешь тревогу → близкие не понимают твоё поведение (отмены, раздражительность, замкнутость) → они обижаются или отдаляются → ты чувствуешь себя ещё более одиноким(ой) → тревога растёт.\n\n2. ЗАВИСИМОСТЬ ОТ ЗАВЕРЕНИЙ: ты постоянно спрашиваешь «Ты не злишься?», «Я нормально выгляжу?», «Всё точно в порядке?» → близкие устают от постоянной потребности в подтверждении → они начинают отвечать раздражённо → ты интерпретируешь это как доказательство своих страхов.\n\nВыход — честная, структурированная коммуникация. Не «позвони мне и выслушай мои 2 часа паники», а «вот что со мной, вот что помогает, вот что нет».",
+prc:"«Письмо близкому» — мощнейшее упражнение курса.\n\nВыбери одного человека, которому доверяешь. Напиши письмо (можно не отправлять — но стоит).\n\nСтруктура:\n\n«Я хочу рассказать тебе кое-что, потому что ты важен(на) для меня.\n\n1. Что со мной: У меня бывают приступы тревоги. Это не лень, не капризы и не желание привлечь внимание. Это реакция нервной системы, которую я учусь контролировать. [Опиши своими словами]\n\n2. Как это выглядит: Иногда я [отменяю планы / становлюсь раздражительным(ой) / замыкаюсь / много переспрашиваю]. Это не потому что ты что-то сделал(а) не так.\n\n3. Что помогает, когда мне плохо: [Выбери 2–3 конкретные вещи: «Просто побудь рядом», «Дыши со мной», «Обними», «Напомни, что это пройдёт», «Отвлеки разговором»]\n\n4. Что НЕ помогает: [«Не говори — просто расслабься», «Не спрашивай — а из-за чего?», «Не обесценивай — у тебя-то всё хорошо»]\n\n5. Что ты можешь НЕ делать: Тебе не нужно меня «лечить» или «спасать». Я работаю над этим. Мне нужна не терапия от тебя — а поддержка.»\n\nДаже если не отправишь — ты впервые сформулировал(а) свои потребности. Это само по себе снижает изоляцию.",
+res:"Тревога теряет часть своей власти, когда выходит из тени. Многие пишут: «Я впервые произнёс(ла) вслух то, что чувствую — и стало легче дышать». Если отправишь — реакция близкого человека часто оказывается намного теплее, чем тревога предсказывала.",
+rem:"Ты не обуза. Ты человек, которому сейчас непросто. Попросить о поддержке — это сила, а не слабость. Настоящие близкие хотят знать, как помочь — но не знают, как."},
+
+{day:13,title:"Перенастройка радара: от угроз к ресурсам",
+emp:"Тревожный мозг — радар, настроенный на угрозы. Он сканирует мир и находит опасности в каждом углу. Хорошее проскальзывает мимо, незамеченное. Ты не «негативный человек» — у тебя просто смещён фокус. И его можно перенастроить.",
+exp:"Нейропластичность — способность мозга менять свои нейронные связи на протяжении всей жизни. То, на что ты обращаешь внимание РЕГУЛЯРНО, становится «автострадой» в мозге — быстрой, привычной. Тревога «проложила» широкую дорогу для распознавания угроз.\n\nПрактика благодарности «прокладывает» альтернативную дорогу — для распознавания безопасности и хорошего. Это не «позитивное мышление» и не «думай о хорошем». Это целенаправленная нейронная тренировка.\n\nИсследования (Emmons & McCullough, 2003): после 21 дня ежедневной практики благодарности участники показали снижение тревоги на 25%, улучшение сна на 17%, и — что важно для нас — снижение активности миндалины (центра страха) при fMRI-сканировании.",
+prc:"Практика «3 + 1 + 1» — делай каждый вечер перед сном, начиная с сегодня.\n\nШаг 1: Запиши 3 КОНКРЕТНЫЕ вещи, за которые благодарен(на) сегодня.\nВажно: не абстрактные («за жизнь», «за здоровье»), а маленькие и конкретные:\n— «За горячий кофе утром, когда было холодно»\n— «За то, что коллега помог с отчётом»\n— «За закат, который я увидел(а) из окна»\n— «За то, что кошка пришла на колени»\nЧем конкретнее — тем сильнее нейронный эффект.\n\nШаг 2: Запиши 1 вещь, которую ты СДЕЛАЛ(А) ХОРОШО сегодня.\nДаже мелочь: «Встал(а) с кровати», «Приготовил(а) ужин», «Не сорвался(ась)». Это тренирует мозг замечать свои достижения, а не только промахи.\n\nШаг 3: Запиши 1 момент, когда тревога была НИЖЕ обычного.\nЭто учит мозг искать просветы. Даже «5 минут спокойствия за обедом» — это данные.\n\nПРОДОЛЖАЙ 21 ДЕНЬ МИНИМУМ — эффект кумулятивный. Первые 5 дней может казаться, что «ничего не происходит». Через неделю ты начнёшь замечать хорошее В МОМЕНТЕ — без усилий.",
+res:"Мир не изменился — изменился твой фильтр. Ты начнёшь ловить себя на мысли: «А, вот это хорошо» — там, где раньше замечал(а) только плохое. Фоновая тревога снижается не потому, что проблемы исчезли, а потому что мозг перестал видеть ТОЛЬКО проблемы.",
+rem:"В плохие дни: «Благодарен(на) за то, что этот день закончился». Это тоже полностью считается. Честность важнее оптимизма."},
+
+{day:14,title:"Карта спокойствия: твоя система на всю жизнь",
+emp:"Четырнадцать дней. Ты дошёл(а). Ты изучил(а) свою тревогу, научился(лась) дышать, заземляться, ловить мыслительные ловушки, справляться с паникой, расширять окно допустимости, спать спокойнее, управлять биохимией, отпускать контроль, создавать внутреннее убежище, просить о поддержке, перенастраивать радар. Ты — невероятный(ая). Серьёзно. Большинство людей не начинают. А ты не просто начал(а) — ты дошёл(а) до конца.",
+exp:"Тревога может вернуться — и это НОРМАЛЬНО. Возвращение тревоги не означает, что «ничего не сработало» или «я снова на нуле». Это означает, что ты живой человек, живущий в сложном мире.\n\nРазница между «до курса» и «после» — не в отсутствии тревоги, а в наличии СИСТЕМЫ. Ты знаешь свои триггеры. Знаешь, что делать в каждой ситуации. Знаешь, как успокоить тело и ум. У тебя есть инструменты — и опыт того, что они работают.\n\nСегодня мы собираем всё в одну страницу — твою персональную «Карту спокойствия».",
+prc:"КАРТА СПОКОЙСТВИЯ — заполни, распечатай, повесь на стену, сохрани в телефон.\n\n1. МОИ ТРИГГЕРЫ (из дня 6):\n— Ситуации: ___\n— Люди: ___\n— Телесные сигналы: ___\n— Мысли: ___\n\n2. МОИ РАННИЕ СИГНАЛЫ (как я чувствую, что тревога нарастает):\n— В теле: ___\n— В мыслях: ___\n— В поведении: ___\n\n3. МОИ 3 ЛУЧШИЕ ТЕХНИКИ (выбери из курса):\n— Экстренная (при панике): ___\n— Ежедневная (для фоновой тревоги): ___\n— Глубокая (для вечернего ритуала): ___\n\n4. МОЁ БЕЗОПАСНОЕ МЕСТО (из дня 11):\nОпиши в 2–3 предложениях: ___\n\n5. МОИ ЕЖЕДНЕВНЫЕ РИТУАЛЫ:\n— Утро: ___\n— День: ___\n— Вечер: ___\n\n6. МОИ РЕСУРСЫ (люди, которым могу позвонить):\n— Человек 1: ___\n— Человек 2: ___\n\n7. МОЯ ФРАЗА (одна фраза, которая помогает больше всего): ___\n\n8. НАПОМИНАНИЕ ОТ БУДУЩЕГО СЕБЯ:\nНапиши одно предложение от себя из будущего — того себя, который уже справился(лась): ___\n\nЭта карта — твой компас. Возвращайся к ней при любом уровне тревоги.",
+res:"У тебя в руках — полная, ПЕРСОНАЛЬНАЯ система самоподдержки. Не набор абстрактных советов, а ТВОЯ карта, созданная ТОБОЙ, на основе ТВОЕГО опыта за 14 дней. Ты знаешь свои триггеры, свои техники, свои ресурсы. Ты готов(а).",
+rem:"Это не конец — это начало. Тревога — часть жизни. Но теперь ты знаешь, как с ней обращаться. Возвращайся к любому дню курса, когда понадобится. Перечитывай карту. И помни: ты уже доказал(а) — ты можешь."}
+];
+const AFF=[["Прямо сейчас я в безопасности.","Я могу выдохнуть."],["Тревога — сигнал, не приговор.","Она говорит: позаботься о себе."],["Я сильнее, чем кажусь.","Я справлялся(ась) раньше. Справлюсь снова."],["Мысли — не факты.","Я выбираю: верить им или нет."],["Эта тревога пройдёт.","Она всегда проходит."],["Я не обязан(а) контролировать всё.","Достаточно следующего шага."],["Моё тело — союзник.","Оно защищает меня. Я забочусь о нём."],["Каждый день — победа.","Я иду. И это главное."]];
+
+// ===== TESTS DATA =====
+const TESTS={
+gad:{name:"GAD-7: Шкала тревоги",desc:"Стандартизированный опросник генерализованной тревоги. Используется врачами по всему миру для оценки уровня тревожности за последние 2 недели.",
+q:["Нервозность, тревога или ощущение «на взводе»","Невозможность прекратить или контролировать беспокойство","Чрезмерное беспокойство о разных вещах","Трудности с расслаблением","Такое беспокойство, что трудно усидеть на месте","Легко раздражаюсь или становлюсь нетерпеливым(ой)","Чувство страха, как будто может произойти что-то ужасное"],
+opts:["Совсем нет","Несколько дней","Более половины дней","Почти каждый день"],
+levels:[{max:4,name:"Минимальная тревога",color:"#5ee8b7",desc:"Твой уровень тревоги в пределах нормы. Продолжай практики для профилактики."},{max:9,name:"Лёгкая тревога",color:"#7ab8a0",desc:"Лёгкая тревожность. Практики курса помогут снизить её до нормы. Обрати внимание на сон и кофеин."},{max:14,name:"Умеренная тревога",color:"#c9a96e",desc:"Умеренный уровень тревоги. Рекомендуется систематически использовать техники дыхания и когнитивной реструктуризации. Рассмотри консультацию специалиста."},{max:21,name:"Тяжёлая тревога",color:"#c97a6e",desc:"Высокий уровень тревоги. Настоятельно рекомендуется обратиться к психотерапевту. Курс поможет как дополнение к профессиональной помощи."}]},
+phq:{name:"PHQ-9: Настроение и энергия",desc:"Международная шкала для оценки депрессивных симптомов. Тревога и депрессия часто идут рядом — полезно знать свой профиль.",
+q:["Мало интереса или удовольствия от занятий","Подавленность, тоска или безнадёжность","Трудности с засыпанием, прерывистый сон или чрезмерный сон","Усталость или упадок сил","Плохой аппетит или переедание","Чувство, что ты неудачник(ца) или подвёл(а) себя/семью","Трудности с концентрацией (чтение, телевизор)","Замедленные движения/речь — или наоборот, суетливость","Мысли о том, что лучше бы тебя не было"],
+opts:["Совсем нет","Несколько дней","Более половины дней","Почти каждый день"],
+levels:[{max:4,name:"Минимальные симптомы",color:"#5ee8b7",desc:"Настроение в пределах нормы."},{max:9,name:"Лёгкие симптомы",color:"#7ab8a0",desc:"Лёгкое снижение настроения. Обрати внимание на сон, движение и социальные контакты."},{max:14,name:"Умеренные симптомы",color:"#c9a96e",desc:"Умеренное снижение настроения. Стоит обратиться к специалисту для оценки."},{max:27,name:"Выраженные симптомы",color:"#c97a6e",desc:"Существенное снижение настроения. Пожалуйста, обратись к психотерапевту или психиатру. Ты заслуживаешь профессиональной помощи."}]},
+pdss:{name:"PDSS: Тяжесть паники",desc:"Шкала тяжести панического расстройства. Оценивает частоту и влияние панических атак на жизнь.",
+q:["Как часто у тебя были панические атаки?","Насколько сильным был дискомфорт во время атак?","Насколько сильно ты тревожился(лась) о следующей атаке?","Избегал(а) ли ты мест или ситуаций из-за страха паники?","Мешали ли панические атаки работе или учёбе?","Мешали ли атаки общению и отношениям?","Насколько атаки мешали повседневной жизни в целом?"],
+opts:["Совсем нет","Немного","Умеренно","Сильно","Очень сильно"],
+levels:[{max:5,name:"Минимальное влияние",color:"#5ee8b7",desc:"Паника минимально влияет на жизнь. Протокол из Дня 5 — твоя профилактика."},{max:10,name:"Лёгкое влияние",color:"#7ab8a0",desc:"Умеренное влияние паники. Регулярно практикуй протокол и дыхание."},{max:15,name:"Среднее влияние",color:"#c9a96e",desc:"Заметное влияние на жизнь. Рекомендуется работа с психотерапевтом (КПТ — золотой стандарт)."},{max:28,name:"Тяжёлое влияние",color:"#c97a6e",desc:"Паника существенно ограничивает жизнь. Обратись к специалисту — панические расстройства отлично поддаются терапии."}]}
+};
+
+// ===== PARTICLES =====
+!function(){const c=document.getElementById('particles');for(let i=0;i<20;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*3+1;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${Math.random()>.5?'var(--dim)':'var(--gold-d)'};animation-duration:${Math.random()*15+15}s;animation-delay:${Math.random()*15}s;`;c.appendChild(p)}}();
+
+// ===== SCROLL =====
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('sprog').style.width=(window.scrollY/h*100)+'%';document.getElementById('nav').classList.toggle('v',window.scrollY>400)});
+
+// ===== REVEAL =====
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis')}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// ===== DAYS =====
+function renderD(w){const c=document.getElementById('dCont'),dd=D.slice(w===1?0:7,w===1?7:14);c.innerHTML=dd.map(d=>`<div class="di" data-d="${d.day}"><div class="dd"></div><div class="dc" onclick="togD(${d.day})"><div class="dh"><div><div class="dnum">День ${d.day}</div><div class="dtit">${d.title}</div></div><button class="dtog" id="t${d.day}">+</button></div><div class="dbody" id="c${d.day}"><div class="dinner"><div class="demp">${d.emp}</div><div class="dblk"><div class="dblk-l e">💬 Разбираемся</div><p>${d.exp.replace(/\n/g,'<br>')}</p></div><div class="dblk"><div class="dblk-l p">🎯 Практика дня</div><p>${d.prc.replace(/\n/g,'<br>')}</p></div><div class="dblk"><div class="dblk-l r">✨ Что ты почувствуешь</div><div class="dres"><p>${d.res}</p></div></div><div class="dblk"><div class="dblk-l m">🌿 Напоминание</div><div class="drem">${d.rem}</div></div></div></div></div></div>`).join('');c.querySelectorAll('.di').forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(20px)';setTimeout(()=>{el.style.transition='all .5s';el.style.opacity='.6';el.style.transform='translateY(0)'},i*80)})}
+function showW(w){document.querySelectorAll('.wtab').forEach((t,i)=>t.classList.toggle('on',i===w-1));renderD(w)}
+function togD(d){const b=document.getElementById('c'+d),t=document.getElementById('t'+d),it=b.closest('.di'),o=b.classList.contains('open');b.classList.toggle('open');t.textContent=o?'+':'−';it.classList.toggle('on',!o)}
+renderD(1);
+
+// ===== TRACKER =====
+function renderTr(){const g=document.getElementById('trGrid');let done=[];try{done=JSON.parse(localStorage.getItem('vd_tr')||'[]')}catch(e){}g.innerHTML=D.map(d=>`<div class="trd ${done.includes(d.day)?'done':''}" onclick="togTr(${d.day})" title="День ${d.day}"><div class="trn">${d.day}</div><div class="trl">день</div></div>`).join('')}
+function togTr(d){let done=[];try{done=JSON.parse(localStorage.getItem('vd_tr')||'[]')}catch(e){}if(done.includes(d))done=done.filter(x=>x!==d);else done.push(d);localStorage.setItem('vd_tr',JSON.stringify(done));renderTr()}
+renderTr();
+
+// ===== AFFIRMATIONS =====
+let curA=0;function renderA(){document.getElementById('affT').textContent=AFF[curA][0];document.getElementById('affS').textContent=AFF[curA][1];document.getElementById('affN').innerHTML=AFF.map((_,i)=>`<button class="aff-dot ${i===curA?'on':''}" onclick="curA=${i};renderA()"></button>`).join('')}renderA();setInterval(()=>{curA=(curA+1)%AFF.length;renderA()},6000);
+
+// ===== BREATHING =====
+let bOn=false;function breathToggle(){const btn=document.getElementById('bBtn');if(bOn){bOn=false;btn.textContent='Начать дыхание';document.getElementById('bRing').className='breath-ring';document.getElementById('bLabel').textContent='Нажми «Начать»';document.getElementById('bNum').textContent='';return}bOn=true;btn.textContent='Остановить';let cy=0;function run(){if(!bOn)return;const r=document.getElementById('bRing'),l=document.getElementById('bLabel'),n=document.getElementById('bNum');r.className='breath-ring inhale';l.textContent='Вдох...';let c=4;n.textContent=c;const i1=setInterval(()=>{c--;if(c>0)n.textContent=c;else clearInterval(i1)},1000);setTimeout(()=>{if(!bOn)return;r.className='breath-ring hold';l.textContent='Задержка...';let h=7;n.textContent=h;const i2=setInterval(()=>{h--;if(h>0)n.textContent=h;else clearInterval(i2)},1000);setTimeout(()=>{if(!bOn)return;r.className='breath-ring exhale';l.textContent='Выдох...';let e=8;n.textContent=e;const i3=setInterval(()=>{e--;if(e>0)n.textContent=e;else clearInterval(i3)},1000);setTimeout(()=>{cy++;if(cy<4&&bOn)run();else if(bOn){r.className='breath-ring';l.textContent='Молодец ✨';n.textContent='';btn.textContent='Ещё раз';bOn=false}},8000)},7000)},4000)}run()}
+
+// ===== GROUNDING =====
+const GS=[{n:5,s:'вещей, которые ВИДИШЬ',ph:['Стена','Лампа','Стол','Телефон','Окно']},{n:4,s:'звука, которые СЛЫШИШЬ',ph:['Часы','Шум','Дыхание','Гул']},{n:3,s:'ощущения (КАСАНИЯ)',ph:['Ткань','Стул','Пол']},{n:2,s:'запаха',ph:['Кофе','Воздух']},{n:1,s:'вкус',ph:['Вода']}];
+function renderG(){document.getElementById('groundSteps').innerHTML=GS.map((g,i)=>`<div class="gs" id="gs${i}" onclick="actGS(${i})"><div class="gn">${g.n}</div><div style="flex:1"><div class="gt">Назови ${g.n} ${g.s}</div><div id="gsi${i}" style="display:none">${Array.from({length:g.n},(_,j)=>`<input class="gi" placeholder="${g.ph[j]||'...'}" onkeydown="if(event.key==='Enter')this.nextElementSibling?.focus()">`).join('')}<button class="wbtn" style="margin-top:12px;padding:8px 20px;font-size:11px" onclick="event.stopPropagation();doneGS(${i})">Готово ✓</button></div></div></div>`).join('')}
+function actGS(i){document.querySelectorAll('[id^="gsi"]').forEach(x=>x.style.display='none');document.getElementById('gsi'+i).style.display='block';document.getElementById('gsi'+i).querySelector('input')?.focus()}
+function doneGS(i){document.getElementById('gs'+i).classList.add('done');document.getElementById('gsi'+i).style.display='none';const nx=document.getElementById('gs'+(i+1));if(nx)setTimeout(()=>actGS(i+1),300)}
+function resetGround(){document.querySelectorAll('.gs').forEach(s=>{s.classList.remove('done');s.querySelectorAll('input').forEach(inp=>inp.value='');s.querySelectorAll('[id^="gsi"]').forEach(x=>x.style.display='none')})}
+renderG();
+
+// ===== BODY SCAN =====
+const BP=[{n:'Лицо',t:'Сморщь всё лицо — лоб, глаза, нос, рот. Сожми СИЛЬНО на 7 секунд. Считай. Потом РЕЗКО отпусти. Замри на 15 секунд. Почувствуй тепло, которое разливается по лицу.'},{n:'Шея/плечи',t:'Подними плечи к ушам, как можно выше. Напряги шею. 7 секунд. Отпусти разом. Почувствуй, как тяжесть стекает вниз по плечам.'},{n:'Руки/кисти',t:'Сожми кулаки максимально крепко. Напряги предплечья и бицепсы. 7 секунд. Отпусти. Разведи пальцы веером. Покалывание, тепло, лёгкость.'},{n:'Грудь',t:'Глубокий вдох — задержи. Напряги грудные мышцы. 7 секунд. Медленно выдохни. Почувствуй, как грудная клетка раскрывается.'},{n:'Живот',t:'Втяни живот, напряги пресс, как будто готовишься к удару. 7 секунд. Отпусти. Положи руку на живот — почувствуй мягкое дыхание.'},{n:'Спина',t:'Мягко прогнись назад, сведи лопатки. 7 секунд. Вернись в нейтральное положение. Расслабь спину.'},{n:'Ноги',t:'Выпрями ноги, напряги бёдра, квадрицепсы, голени — всё. 7 секунд. Отпусти. Тяжесть и приятное тепло.'},{n:'Ступни',t:'Подожми пальцы ног, напряги свод стопы. 7 секунд. Расправь. Пошевели пальцами. Почувствуй контакт с полом — опору.'}];
+let bpD=[];function renderBP(){document.getElementById('bParts').innerHTML=BP.map((b,i)=>`<button class="bp-btn ${bpD.includes(i)?'done':''}" onclick="doBP(${i})">${b.n}</button>`).join('');document.getElementById('bpProg').style.width=(bpD.length/BP.length*100)+'%'}
+function doBP(i){document.querySelectorAll('.bp-btn').forEach((b,j)=>b.classList.toggle('active',j===i));document.getElementById('bpInstr').innerHTML=BP[i].t+'<br><br><button class="wbtn" style="padding:8px 20px;font-size:11px" onclick="compBP('+i+')">Готово ✓</button>'}
+function compBP(i){if(!bpD.includes(i))bpD.push(i);renderBP();if(bpD.length===BP.length)document.getElementById('bpInstr').textContent='🎉 Полное сканирование завершено! Полежи 2–3 минуты, ни о чём не думая. Просто дыши.';else{const nx=BP.findIndex((_,j)=>!bpD.includes(j));if(nx>=0)doBP(nx)}}
+renderBP();
+
+// ===== METER =====
+!function(){const tr=document.getElementById('mTrack'),fl=document.getElementById('mFill'),vl=document.getElementById('mVal'),mg=document.getElementById('mMsg');
+const ms=['Полное спокойствие','Почти спокоен(на)','Небольшое напряжение','Лёгкая тревога — подыши 4-7-8','Умеренно — используй заземление 5-4-3-2-1','Ощутимая тревога — время техник','Выше среднего — дыхание + сканирование тела','Сильная — используй протокол SOS (День 5)','Очень сильная — лёд + дыхание + заземление','Пиковая — протокол паники + звонок близкому','Критично — обратись к специалисту'];
+const cs=['#5ee8b7','#7ab8a0','#7ab8a0','#c9a96e','#c9a96e','#c9a96e','#d4a050','#c97a6e','#c97a6e','#c95050','#c95050'];
+function upd(v){vl.textContent=v;fl.style.width=v*10+'%';fl.style.background=cs[v];mg.textContent=ms[v]}
+let drag=false;function calc(e){const r=tr.getBoundingClientRect();let x=(e.clientX||e.touches?.[0]?.clientX||0)-r.left;upd(Math.round(Math.max(0,Math.min(10,x/r.width*10))))}
+tr.addEventListener('mousedown',e=>{drag=true;calc(e)});window.addEventListener('mousemove',e=>{if(drag)calc(e)});window.addEventListener('mouseup',()=>drag=false);
+tr.addEventListener('touchstart',e=>{calc(e);e.preventDefault()},{passive:false});tr.addEventListener('touchmove',e=>{calc(e);e.preventDefault()},{passive:false});upd(5)}();
+
+// ===== TESTS — clean implementation =====
+let curTest='gad',testAnswers={};
+
+function showTest(id){
+  curTest=id;
+  testAnswers={};
+  // Update tab UI
+  document.querySelectorAll('[data-test]').forEach(t=>t.classList.toggle('on',t.dataset.test===id));
+  const test=TESTS[id];
+  const cont=document.getElementById('testContainer');
+  let html=`<div style="margin-bottom:32px;padding:24px;background:var(--surface);border-radius:var(--r)"><div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:600;color:var(--txt);margin-bottom:8px">${test.name}</div><div style="font-size:15px;color:var(--txt2);line-height:1.7">${test.desc}</div></div>`;
+  test.q.forEach((q,i)=>{
+    html+=`<div class="test-q" id="tq${i}"><p>${i+1}. ${q}</p><div class="test-opts">`;
+    test.opts.forEach((o,j)=>{
+      html+=`<button class="test-opt" data-q="${i}" data-v="${j}">${o}</button>`;
+    });
+    html+=`</div></div>`;
+  });
+  html+=`<div style="text-align:center;margin-top:32px"><button class="wbtn" id="testSubmitBtn" onclick="calcTest()">Показать результат</button></div>`;
+  cont.innerHTML=html;
+  document.getElementById('testResult').style.display='none';
+  document.getElementById('testResult').innerHTML='';
+  // Bind answer buttons
+  cont.querySelectorAll('.test-opt').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      const qi=parseInt(this.dataset.q);
+      const vi=parseInt(this.dataset.v);
+      testAnswers[qi]=vi;
+      // Highlight selected in this question
+      this.parentElement.querySelectorAll('.test-opt').forEach(b=>b.classList.remove('sel'));
+      this.classList.add('sel');
+    });
+  });
+}
+
+function calcTest(){
+  const test=TESTS[curTest];
+  const answered=Object.keys(testAnswers).length;
+  if(answered<test.q.length){
+    alert('Пожалуйста, ответь на все вопросы (отвечено: '+answered+' из '+test.q.length+')');
+    return;
+  }
+  const total=Object.values(testAnswers).reduce((a,b)=>a+b,0);
+  const max=test.q.length*(test.opts.length-1);
+  const pct=Math.round(total/max*100);
+  let lvl=test.levels[test.levels.length-1];
+  for(const l of test.levels){if(total<=l.max){lvl=l;break}}
+  const res=document.getElementById('testResult');
+  res.style.display='block';
+  res.innerHTML=`<div class="test-result">
+    <div class="test-score">${total}<span style="font-size:20px;color:var(--txt3)"> / ${max}</span></div>
+    <div class="test-level" style="color:${lvl.color}">${lvl.name}</div>
+    <div class="test-bar"><div class="test-bar-fill" style="width:${pct}%;background:${lvl.color}"></div></div>
+    <div class="test-desc">${lvl.desc}</div>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="wbtn" onclick="showTest('${curTest}')">Пройти заново</button>
+    </div>
+    <p style="margin-top:24px;font-size:12px;color:var(--txt3)">Это инструмент самооценки, не диагноз. Для точной диагностики обратись к специалисту.</p>
+  </div>`;
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// Bind test tabs
+document.querySelectorAll('[data-test]').forEach(btn=>{
+  btn.addEventListener('click',()=>showTest(btn.dataset.test));
+});
+// Init first test
+showTest('gad');
+
+// ===== AUDIO — proper Web Audio synthesis, each sound truly distinct =====
+let _actx=null,_playing=false,_curS='rain',_sid=0,_master=null;
+
+function _ctx(){
+  if(!_actx)_actx=new(window.AudioContext||window.webkitAudioContext)();
+  if(_actx.state==='suspended')_actx.resume();
+  return _actx;
+}
+function _kill(){
+  _sid++;
+  if(_master){try{_master.gain.setValueAtTime(0,_actx?_actx.currentTime:0);_master.disconnect()}catch(e){}}
+  _master=null;_playing=false;
+}
+
+// Noise generators
+function _brownBuf(c,d){const l=c.sampleRate*d,b=c.createBuffer(2,l,c.sampleRate);for(let ch=0;ch<2;ch++){const a=b.getChannelData(ch);let v=0;for(let i=0;i<l;i++){v=(v+.02*(Math.random()*2-1))/1.02;a[i]=v*2.5}}return b}
+function _pinkBuf(c,d){const l=c.sampleRate*d,b=c.createBuffer(2,l,c.sampleRate);for(let ch=0;ch<2;ch++){const a=b.getChannelData(ch);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<l;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;a[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.08;b6=w*.115926}}return b}
+function _whiteBuf(c,d){const l=c.sampleRate*d,b=c.createBuffer(2,l,c.sampleRate);for(let ch=0;ch<2;ch++){const a=b.getChannelData(ch);for(let i=0;i<l;i++)a[i]=Math.random()*2-1}return b}
+
+// RAIN: pink noise filtered to sound like steady rain + high sparkle for droplets
+function _mkRain(c,o){
+  const s=c.createBufferSource();s.buffer=_pinkBuf(c,10);s.loop=true;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.5;
+  const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=60;
+  const g=c.createGain();g.gain.value=.5;
+  const lfo=c.createOscillator();lfo.type='sine';lfo.frequency.value=.08;
+  const lg=c.createGain();lg.gain.value=150;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+  // Droplet sparkle layer
+  const s2=c.createBufferSource();s2.buffer=_whiteBuf(c,10);s2.loop=true;
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=5000;bp.Q.value=2;
+  const g2=c.createGain();g2.gain.value=.015;
+  s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(o);
+  s2.connect(bp);bp.connect(g2);g2.connect(o);s.start();s2.start();
+}
+
+// OCEAN: deep brown noise with very slow amplitude waves
+function _mkOcean(c,o){
+  const s=c.createBufferSource();s.buffer=_brownBuf(c,12);s.loop=true;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=400;lp.Q.value=.3;
+  const g=c.createGain();g.gain.value=.35;
+  // Very slow wave: amplitude modulation
+  const wlfo=c.createOscillator();wlfo.type='sine';wlfo.frequency.value=.04;
+  const wg=c.createGain();wg.gain.value=.2;wlfo.connect(wg);wg.connect(g.gain);wlfo.start();
+  // Filter sweep for wave crash
+  const flfo=c.createOscillator();flfo.type='sine';flfo.frequency.value=.05;
+  const fg=c.createGain();fg.gain.value=250;flfo.connect(fg);fg.connect(lp.frequency);flfo.start();
+  s.connect(lp);lp.connect(g);g.connect(o);s.start();
+}
+
+// FIRE: warm mid-frequency base + sharp random crackle pops + deep low rumble
+function _mkFire(c,o){
+  // Warm body
+  const s=c.createBufferSource();s.buffer=_brownBuf(c,10);s.loop=true;
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=300;bp.Q.value=.3;
+  const g=c.createGain();g.gain.value=.2;
+  s.connect(bp);bp.connect(g);g.connect(o);s.start();
+  // Deep rumble
+  const rum=c.createBufferSource();rum.buffer=_brownBuf(c,10);rum.loop=true;
+  const rlp=c.createBiquadFilter();rlp.type='lowpass';rlp.frequency.value=80;
+  const rg=c.createGain();rg.gain.value=.15;
+  rum.connect(rlp);rlp.connect(rg);rg.connect(o);rum.start();
+  // Crackle — generated procedurally as random impulses
+  const crackBuf=c.createBuffer(1,c.sampleRate*8,c.sampleRate);
+  const cd=crackBuf.getChannelData(0);
+  for(let i=0;i<cd.length;i++){
+    // Random sharp pops at irregular intervals
+    if(Math.random()<.0003){
+      const vol=.3+Math.random()*.7;
+      const len=Math.floor(Math.random()*400)+50;
+      for(let j=0;j<len&&(i+j)<cd.length;j++){
+        cd[i+j]=vol*(Math.random()*2-1)*Math.exp(-j/(len*.3));
+      }
+      i+=len;
+    }
+  }
+  const crack=c.createBufferSource();crack.buffer=crackBuf;crack.loop=true;
+  const cbp=c.createBiquadFilter();cbp.type='highpass';cbp.frequency.value=1000;
+  const cg=c.createGain();cg.gain.value=.12;
+  crack.connect(cbp);cbp.connect(cg);cg.connect(o);crack.start();
+}
+
+// BIRDS: gentle wind + melodic sine chirps with frequency sweeps
+function _mkBirds(c,o,sid){
+  // Wind in trees
+  const w=c.createBufferSource();w.buffer=_pinkBuf(c,12);w.loop=true;
+  const wbp=c.createBiquadFilter();wbp.type='bandpass';wbp.frequency.value=600;wbp.Q.value=.2;
+  const wg=c.createGain();wg.gain.value=.04;
+  w.connect(wbp);wbp.connect(wg);wg.connect(o);w.start();
+
+  // Bird species — each with distinct frequency range and pattern
+  function bird1(){ // High warbler: rapid descending trill
+    if(_sid!==sid)return;
+    const now=c.currentTime,del=1+Math.random()*4;
+    const f=3500+Math.random()*1500;
+    for(let n=0;n<3+Math.floor(Math.random()*4);n++){
+      const t=now+del+n*.08;
+      const o2=c.createOscillator();o2.type='sine';
+      o2.frequency.setValueAtTime(f-n*200,t);
+      o2.frequency.linearRampToValueAtTime(f-n*200-300,t+.05);
+      const eg=c.createGain();
+      eg.gain.setValueAtTime(0,t);eg.gain.linearRampToValueAtTime(.03,t+.01);
+      eg.gain.linearRampToValueAtTime(0,t+.06);
+      const pan=c.createStereoPanner();pan.pan.value=-.6+Math.random()*.3;
+      o2.connect(eg);eg.connect(pan);pan.connect(o);o2.start(t);o2.stop(t+.07);
+    }
+    setTimeout(bird1,(del+1+Math.random()*3)*1000);
+  }
+  function bird2(){ // Low coo: two-tone call
+    if(_sid!==sid)return;
+    const now=c.currentTime,del=2+Math.random()*5;
+    const f=1200+Math.random()*400;
+    [0,.25].forEach((off,i)=>{
+      const t=now+del+off;
+      const o2=c.createOscillator();o2.type='sine';
+      o2.frequency.setValueAtTime(i===0?f:f*.8,t);
+      o2.frequency.linearRampToValueAtTime(i===0?f*1.1:f*.7,t+.15);
+      const eg=c.createGain();
+      eg.gain.setValueAtTime(0,t);eg.gain.linearRampToValueAtTime(.025,t+.03);
+      eg.gain.setValueAtTime(.025,t+.1);eg.gain.linearRampToValueAtTime(0,t+.18);
+      const pan=c.createStereoPanner();pan.pan.value=.4+Math.random()*.4;
+      o2.connect(eg);eg.connect(pan);pan.connect(o);o2.start(t);o2.stop(t+.2);
+    });
+    setTimeout(bird2,(del+2+Math.random()*4)*1000);
+  }
+  function bird3(){ // Mid whistle: ascending sweep
+    if(_sid!==sid)return;
+    const now=c.currentTime,del=1.5+Math.random()*3.5;
+    const f=2000+Math.random()*1000;
+    const t=now+del;
+    const o2=c.createOscillator();o2.type='sine';
+    o2.frequency.setValueAtTime(f,t);o2.frequency.linearRampToValueAtTime(f*1.5,t+.2);
+    const eg=c.createGain();
+    eg.gain.setValueAtTime(0,t);eg.gain.linearRampToValueAtTime(.035,t+.02);
+    eg.gain.setValueAtTime(.035,t+.15);eg.gain.linearRampToValueAtTime(0,t+.25);
+    const pan=c.createStereoPanner();pan.pan.value=(Math.random()-.5)*1.2;
+    o2.connect(eg);eg.connect(pan);pan.connect(o);o2.start(t);o2.stop(t+.3);
+    setTimeout(bird3,(del+1+Math.random()*3)*1000);
+  }
+  bird1();setTimeout(bird2,1500);setTimeout(bird3,3000);
+}
+
+// NIGHT: very soft base + rhythmic cricket chirps at distinct pitches
+function _mkNight(c,o,sid){
+  // Night air base
+  const b=c.createBufferSource();b.buffer=_brownBuf(c,12);b.loop=true;
+  const blp=c.createBiquadFilter();blp.type='lowpass';blp.frequency.value=200;
+  const bg=c.createGain();bg.gain.value=.06;
+  b.connect(blp);blp.connect(bg);bg.connect(o);b.start();
+
+  // Cricket 1 — fast regular chirps
+  function crick1(){
+    if(_sid!==sid)return;
+    const now=c.currentTime,del=.2+Math.random()*.8;
+    const f=4800+Math.random()*800;
+    const reps=4+Math.floor(Math.random()*3);
+    const pan=c.createStereoPanner();pan.pan.value=-.7;pan.connect(o);
+    for(let r=0;r<reps;r++){
+      const t=now+del+r*.055;
+      const os=c.createOscillator();os.type='sine';os.frequency.value=f;
+      const eg=c.createGain();
+      eg.gain.setValueAtTime(0,t);eg.gain.linearRampToValueAtTime(.02,t+.004);
+      eg.gain.setValueAtTime(.02,t+.025);eg.gain.linearRampToValueAtTime(0,t+.035);
+      os.connect(eg);eg.connect(pan);os.start(t);os.stop(t+.04);
+    }
+    setTimeout(crick1,(del+reps*.06+1.5+Math.random()*2)*1000);
+  }
+  // Cricket 2 — slower, lower pitch
+  function crick2(){
+    if(_sid!==sid)return;
+    const now=c.currentTime,del=.5+Math.random()*2;
+    const f=3600+Math.random()*600;
+    const reps=2+Math.floor(Math.random()*3);
+    const pan=c.createStereoPanner();pan.pan.value=.5+Math.random()*.3;pan.connect(o);
+    for(let r=0;r<reps;r++){
+      const t=now+del+r*.08;
+      const os=c.createOscillator();os.type='sine';os.frequency.value=f;
+      const eg=c.createGain();
+      eg.gain.setValueAtTime(0,t);eg.gain.linearRampToValueAtTime(.015,t+.005);
+      eg.gain.setValueAtTime(.015,t+.04);eg.gain.linearRampToValueAtTime(0,t+.05);
+      os.connect(eg);eg.connect(pan);os.start(t);os.stop(t+.055);
+    }
+    setTimeout(crick2,(del+reps*.09+2+Math.random()*3)*1000);
+  }
+  crick1();setTimeout(crick2,2000);
+}
+
+function _play(type){
+  const c=_ctx();_kill();_sid++;const sid=_sid;_playing=true;
+  _master=c.createGain();_master.gain.value=1;
+  // Soft compressor
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.knee.value=10;
+  _master.connect(comp);comp.connect(c.destination);
+  if(type==='birds')_mkBirds(c,_master,sid);
+  else if(type==='night')_mkNight(c,_master,sid);
+  else({rain:_mkRain,ocean:_mkOcean,fire:_mkFire}[type]||_mkRain)(c,_master);
+}
+
+function _uiOn(){document.getElementById('mcBtn').textContent='❚❚';document.querySelectorAll('.mc-bar').forEach(b=>b.classList.add('on'))}
+function _uiOff(){document.getElementById('mcBtn').textContent='▶';document.querySelectorAll('.mc-bar').forEach(b=>b.classList.remove('on'))}
+function toggleAudio(){if(_playing){_kill();_uiOff()}else{_play(_curS);_uiOn()}}
+document.querySelectorAll('.ss-opt').forEach(btn=>btn.addEventListener('click',e=>{
+  e.stopPropagation();_curS=btn.dataset.s;
+  document.querySelectorAll('.ss-opt').forEach(o=>o.classList.remove('on'));btn.classList.add('on');
+  _kill();_play(_curS);_uiOn();document.getElementById('ss').classList.remove('open');
+}));
+function toggleSS(){document.getElementById('ss').classList.toggle('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('.mc')&&!e.target.closest('.ss'))document.getElementById('ss').classList.remove('open')});
+
+</script>
+</body>
+</html>
